@@ -1844,13 +1844,19 @@ namespace StockControl
                         if (pd1 != null)
                         {
                             DateTime Date1 = Convert.ToDateTime("2025-12-15 00:00:00.000"); // แบบ Form ใหม่ 1
+                            DateTime Date2 = Convert.ToDateTime("2026-02-23 00:00:00.000"); // แบบ Form ใหม่ 1
 
                             // ถ้ามีการกลับมาใช้ แบบ Form เดิมให้ใช้ Date2
                             DateTime dt1 = new DateTime();
                             dt1 = DateTime.Now;
                             dt1 = Convert.ToDateTime(pd1.Createdate);
                             //dt1 = checkPDScanRC(WO, dt1);
-                            if (dt1 >= Date1)
+                            if (dt1 >= Date2)
+                            {
+                                PrintFMPD001Version3(WO, PartNo, QCNo1, FromIS);
+                                return;
+                            }
+                            else if (dt1 >= Date1)
                             {
                                 PrintFMPD001Version2(WO,PartNo,QCNo1, FromIS);
                                 return;
@@ -3170,6 +3176,7 @@ namespace StockControl
                                 InsertToExcel(ref worksheet, "AE48", db.get_QC_DATAPoint_AG(WO, 46));
                                 InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(WO, 35));
                                 InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(WO, 36));
+                                InsertToExcel(ref worksheet, "AE73", "");
                             }
                             if (TypeReport2.Equals("SPG"))
                             {
@@ -3180,6 +3187,7 @@ namespace StockControl
                                 InsertToExcel(ref worksheet, "AE47", db.get_QC_DATAPoint_AG(WO, 47));
                                 InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(WO, 35));
                                 InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(WO, 36));
+                                InsertToExcel(ref worksheet, "AE73", "");
                             }
                             if (TypeReport2.Equals("STD.BASE"))
                             {
@@ -3190,6 +3198,7 @@ namespace StockControl
                                 InsertToExcel(ref worksheet, "AE48", db.get_QC_DATAPoint_AG(WO, 48));
                                 InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(WO, 35));
                                 InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(WO, 36));
+                                InsertToExcel(ref worksheet, "AE73", "");
                             }
                         }
 
@@ -3218,6 +3227,1558 @@ namespace StockControl
             catch { }
         }
         public static void PrintFMPD002(string WO, string PartNo, string QCNo1, string FromIS)
+        {
+            try
+            {                
+                string DATA = AppDomain.CurrentDomain.BaseDirectory;
+                string tempPath = System.IO.Path.GetTempPath();
+                string FileName = "FM-PD-002_STD.xlsx";
+                string TypeReport = GetReportName("STD", PartNo, FromIS).ToUpper();
+                string HeaderText = "100% Inspection Check Sheet BRAKE CHAMBER";
+                if (TypeReport.Equals("SPG"))
+                {
+                    HeaderText = "100% Inspection Check Sheet SPRING CHAMBER";
+                }
+                string tempfile = tempPath + FileName;
+                DATA = DATA + @"QC\" + FileName;
+                if (File.Exists(tempfile))
+                {
+                    try
+                    {
+                        File.Delete(tempfile);
+                    }
+                    catch { }
+                }
+                Excel.Application excelApp = new Excel.Application();
+                Excel.Workbook excelBook = excelApp.Workbooks.Open(
+                  DATA, 0, true, 5,
+                  "", "", true, Excel.XlPlatform.xlWindows, "\t", false, false,
+                  0, true);
+                Excel.Sheets sheets = excelBook.Worksheets;
+                Excel.Worksheet worksheet = (Excel.Worksheet)sheets.get_Item(1);
+                Excel.Worksheet worksheet2 = (Excel.Worksheet)sheets.get_Item(2);
+                Excel.Worksheet worksheet3 = (Excel.Worksheet)sheets.get_Item(3);
+                Excel.Worksheet worksheet4 = (Excel.Worksheet)sheets.get_Item(4);
+                // progressBar1.Maximum = 51;
+                // progressBar1.Minimum = 1;
+                int row1 = 6;
+                int Seq = 0;
+                int TG = 0;
+                string PV = "P";
+                string QHNo = QCNo1;
+                string FormISO = "";
+                string [] Inspector= new string[10];
+                string cCheckBy1 = "";
+                string cCheckBy2 = "";
+                string cCheckBy3 = "";
+                string cCheckBy4 = "";
+                string cCheckBy5 = "";
+                string cCheckBy6 = "";
+                string[] SetData = new string[10];
+                bool PAGE1 = true;
+                bool PAGE2 = false;
+                bool PAGE3 = false;
+                bool PAGE4 = false;
+                bool chek24 = true;
+                string DN = "";
+                string Line1Part = "";
+                LoadToTempVersion(QCNo1);
+                using (DataClasses1DataContext db = new DataClasses1DataContext())
+                {
+                    string RefValue1 = "";
+                    string RefValue2 = "";
+                    string RefValue3 = "";
+                    string PartName = "";
+                    string C9 = "";
+                    string GP5 = "";
+                    ///////////////SETValue/////////////////////////////////
+                    var DValue = db.sp_46_QCSelectWO_01(WO).FirstOrDefault();
+                    if (DValue != null)
+                    {
+                        var PTAGList = db.tb_QCTAGs.Where(p => p.QCNo.Equals(QHNo)).ToList();
+                        if (PTAGList.Count > 40)
+                        {
+                            PAGE2 = true;
+                        }
+                        if (PTAGList.Count > 80)
+                        {
+                            PAGE3 = true;
+                        }
+                        if (PTAGList.Count > 120)
+                        {
+                            PAGE4 = true;
+                        }
+                        DN = DValue.DayNight;
+                        PartName = DValue.NAME;
+
+                       
+
+                        if (PAGE1)
+                        {
+                            InsertToExcel(ref worksheet, "A3", HeaderText);
+                            InsertToExcel(ref worksheet, "S3", DValue.CODE);
+                            InsertToExcel(ref worksheet, "S4", DValue.NAME);
+                            InsertToExcel(ref worksheet, "Q5", DValue.PORDER);
+                            InsertToExcel(ref worksheet, "Y5", DValue.LotNo);                            
+                        }
+                        if (PAGE2)
+                        {
+                            InsertToExcel(ref worksheet2, "A3", HeaderText);
+                            InsertToExcel(ref worksheet2, "S3", DValue.CODE);
+                            InsertToExcel(ref worksheet2, "S4", DValue.NAME);
+                            InsertToExcel(ref worksheet2, "Q5", DValue.PORDER);
+                            InsertToExcel(ref worksheet2, "Y5", DValue.LotNo);
+                        }
+                        if (PAGE3)
+                        {
+                            InsertToExcel(ref worksheet3, "A3", HeaderText);
+                            InsertToExcel(ref worksheet3, "S3", DValue.CODE);
+                            InsertToExcel(ref worksheet3, "S4", DValue.NAME);
+                            InsertToExcel(ref worksheet3, "Q5", DValue.PORDER);
+                            InsertToExcel(ref worksheet3, "Y5", DValue.LotNo);
+                        }
+                        if (PAGE4)
+                        {
+                            InsertToExcel(ref worksheet4, "A3", HeaderText);
+                            InsertToExcel(ref worksheet4, "S3", DValue.CODE);
+                            InsertToExcel(ref worksheet4, "S4", DValue.NAME);
+                            InsertToExcel(ref worksheet4, "Q5", DValue.PORDER);
+                            InsertToExcel(ref worksheet4, "Y5", DValue.LotNo);
+                        }          
+                        
+
+                        try
+                        {
+                            tb_QCHD qh = db.tb_QCHDs.Where(w => w.QCNo.Equals(QCNo1)).FirstOrDefault();
+                            if (qh != null)
+                            {
+                                //////////Find UserName////////////
+                                var uc = db.tb_QCCheckUsers.Where(u => u.QCNo.Equals(QCNo1)).ToList();
+                                foreach (var rd in uc)
+                                {
+                                    DN = rd.DayN;
+                                    if (DN.Equals("D"))
+                                    {
+                                        if (rd.UDesc.Equals("Check By"))
+                                        {
+                                            if (cCheckBy1.Equals(""))
+                                                cCheckBy1 = rd.UserName;
+                                            else
+                                                cCheckBy1 = cCheckBy1 + "/" + rd.UserName;                                            
+                                        }
+                                       
+                                    }
+                                    else
+                                    {
+                                        if (rd.UDesc.Equals("Check By"))
+                                        {
+
+                                            if (cCheckBy4.Equals(""))
+                                                cCheckBy4 = rd.UserName;
+                                            else
+                                                cCheckBy4 = cCheckBy4 + "/" + rd.UserName;
+                                            // DN1 = dbShowData.CheckDayN(Convert.ToDateTime(rd.ScanDate));
+                                        }
+                                    
+                                    }
+                                }
+                                FormISO = qh.FormISO;
+                                QHNo = qh.QCNo;
+                                RefValue1 = qh.RefValue1;
+                                RefValue2 = qh.RefValue2;
+                                RefValue3 = qh.RefValue3;
+                                string E5 = "";
+                                int RowS = 6;
+                                var GroupPartList = db.tb_QCGroupPartV3Temps.Where(p => p.PartNo.Equals(PartNo) && p.FormISO.Equals(FromIS) && p.GroupPart.Trim().Equals("")).OrderBy(s=>s.Seq).ToList();
+
+                                if (PAGE1)
+                                {
+                                    InsertToExcel(ref worksheet, "AD4", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet, "AN4", cCheckBy1);
+                                    InsertToExcel(ref worksheet, "AQ4", cCheckBy4);
+                                    //Step ตรวจสอบ//
+                                    InsertToExcel(ref worksheet, "Y25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 0));
+                                    InsertToExcel(ref worksheet, "AC25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 0));
+                                    InsertToExcel(ref worksheet, "AG25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 0));
+                                    InsertToExcel(ref worksheet, "AK25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 0));
+                                    InsertToExcel(ref worksheet, "AO25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 0));
+
+                                    InsertToExcel(ref worksheet, "Y26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 1));
+                                    InsertToExcel(ref worksheet, "AC26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 1));
+                                    InsertToExcel(ref worksheet, "AG26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 1));
+                                    InsertToExcel(ref worksheet, "AK26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 1));
+                                    InsertToExcel(ref worksheet, "AO26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 1));
+                                    //End Step//
+                                    E5 = Convert.ToDateTime(qh.CreateDate).ToString("dd") + " วัน " + Convert.ToDateTime(qh.CreateDate).ToString("MM") + " เดือน  " + Convert.ToDateTime(qh.CreateDate).ToString("yyyy") + " ปี";
+                                    InsertToExcel(ref worksheet, "E5", E5);
+                                    InsertToExcel(ref worksheet, "D4", qh.OrderQty); //Prod. Qty
+                                    InsertToExcel(ref worksheet, "E4", db.get_QCSumQtyNG_RE(qh.QCNo, 1)); // NG
+                                    InsertToExcel(ref worksheet, "G4", db.get_QCSumQtyNG_RE(qh.QCNo, 2)); //Rework
+                                    
+                                    
+                                      
+                                    RowS = 6;
+                                    foreach(var rd in GroupPartList)
+                                    {
+                                        RowS += 1;
+                                        InsertToExcel(ref worksheet, "A"+(RowS).ToString(), rd.Seq);
+                                        InsertToExcel(ref worksheet, "B" + (RowS).ToString(), rd.TopPic);                                      
+                                        Line1Part = rd.SetData;
+                                        if (string.Equals(rd.TopPic, "LOT", StringComparison.OrdinalIgnoreCase) &&
+                                            !string.IsNullOrEmpty(Line1Part) && !string.IsNullOrEmpty(DValue.LotNo))
+                                        {
+                                            Line1Part = System.Text.RegularExpressions.Regex.Replace(
+                                                Line1Part, @"\([\s_]*\)", match => "( " + DValue.LotNo + " )");
+                                        }
+                                        InsertToExcel(ref worksheet, "C" + (RowS).ToString(), Line1Part);                                        
+                                    }                                 
+                                }
+
+                                if (PAGE2)
+                                {
+                                    InsertToExcel(ref worksheet2, "AD4", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet2, "AN4", cCheckBy1);
+                                    InsertToExcel(ref worksheet2, "AQ4", cCheckBy4);
+                                    //Step ตรวจสอบ//
+                                    InsertToExcel(ref worksheet2, "Y25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 0));
+                                    InsertToExcel(ref worksheet2, "AC25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 0));
+                                    InsertToExcel(ref worksheet2, "AG25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 0));
+                                    InsertToExcel(ref worksheet2, "AK25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 0));
+                                    InsertToExcel(ref worksheet2, "AO25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 0));
+
+                                    InsertToExcel(ref worksheet2, "Y26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 1));
+                                    InsertToExcel(ref worksheet2, "AC26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 1));
+                                    InsertToExcel(ref worksheet2, "AG26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 1));
+                                    InsertToExcel(ref worksheet2, "AK26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 1));
+                                    InsertToExcel(ref worksheet2, "AO26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 1));
+                                    //End Step//
+                                    E5 = Convert.ToDateTime(qh.CreateDate).ToString("dd") + " วัน " + Convert.ToDateTime(qh.CreateDate).ToString("MM") + " เดือน  " + Convert.ToDateTime(qh.CreateDate).ToString("yyyy") + " ปี";
+                                    InsertToExcel(ref worksheet2, "E5", E5);
+                                    InsertToExcel(ref worksheet2, "D4", qh.OrderQty); //Prod. Qty
+                                    InsertToExcel(ref worksheet2, "E4", db.get_QCSumQtyNG_RE(qh.QCNo, 1)); // NG
+                                    InsertToExcel(ref worksheet2, "G4", db.get_QCSumQtyNG_RE(qh.QCNo, 2)); //Rework
+                                    //InsertToExcel(ref worksheet, "I4", E5); //OK
+                                    //InsertToExcel(ref worksheet, "K4", E5); //Net NG    
+                                    RowS = 6;
+                                    foreach (var rd in GroupPartList)
+                                    {
+                                        RowS += 1;
+                                        InsertToExcel(ref worksheet2, "A" + (RowS).ToString(), rd.Seq);
+                                        InsertToExcel(ref worksheet2, "B" + (RowS).ToString(), rd.TopPic);
+                                        Line1Part = rd.SetData;
+                                        if (string.Equals(rd.TopPic, "LOT", StringComparison.OrdinalIgnoreCase) &&
+                                            !string.IsNullOrEmpty(Line1Part) && !string.IsNullOrEmpty(DValue.LotNo))
+                                        {
+                                            Line1Part = System.Text.RegularExpressions.Regex.Replace(
+                                                Line1Part, @"\([\s_]*\)", match => "( " + DValue.LotNo + " )");
+                                        }
+                                        InsertToExcel(ref worksheet2, "C" + (RowS).ToString(), Line1Part);
+                                    }
+                                }
+                                if (PAGE3)
+                                {
+                                    InsertToExcel(ref worksheet3, "AD4", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet3, "AN4", cCheckBy1);
+                                    InsertToExcel(ref worksheet3, "AQ4", cCheckBy4);
+                                    //Step ตรวจสอบ//
+                                    InsertToExcel(ref worksheet3, "Y25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 0));
+                                    InsertToExcel(ref worksheet3, "AC25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 0));
+                                    InsertToExcel(ref worksheet3, "AG25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 0));
+                                    InsertToExcel(ref worksheet3, "AK25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 0));
+                                    InsertToExcel(ref worksheet3, "AO25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 0));
+
+                                    InsertToExcel(ref worksheet3, "Y26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 1));
+                                    InsertToExcel(ref worksheet3, "AC26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 1));
+                                    InsertToExcel(ref worksheet3, "AG26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 1));
+                                    InsertToExcel(ref worksheet3, "AK26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 1));
+                                    InsertToExcel(ref worksheet3, "AO26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 1));
+                                    //End Step//
+                                    E5 = Convert.ToDateTime(qh.CreateDate).ToString("dd") + " วัน " + Convert.ToDateTime(qh.CreateDate).ToString("MM") + " เดือน  " + Convert.ToDateTime(qh.CreateDate).ToString("yyyy") + " ปี";
+                                    InsertToExcel(ref worksheet3, "E5", E5);
+                                    InsertToExcel(ref worksheet3, "D4", qh.OrderQty); //Prod. Qty
+                                    InsertToExcel(ref worksheet3, "E4", db.get_QCSumQtyNG_RE(qh.QCNo, 1)); // NG
+                                    InsertToExcel(ref worksheet3, "G4", db.get_QCSumQtyNG_RE(qh.QCNo, 2)); //Rework
+                                    //InsertToExcel(ref worksheet, "I4", E5); //OK
+                                    //InsertToExcel(ref worksheet, "K4", E5); //Net NG    
+                                    RowS = 6;
+                                    foreach (var rd in GroupPartList)
+                                    {
+                                        RowS += 1;
+                                        InsertToExcel(ref worksheet3, "A" + (RowS).ToString(), rd.Seq);
+                                        InsertToExcel(ref worksheet3, "B" + (RowS).ToString(), rd.TopPic);
+                                        Line1Part = rd.SetData;
+                                        if (string.Equals(rd.TopPic, "LOT", StringComparison.OrdinalIgnoreCase) &&
+                                            !string.IsNullOrEmpty(Line1Part) && !string.IsNullOrEmpty(DValue.LotNo))
+                                        {
+                                            Line1Part = System.Text.RegularExpressions.Regex.Replace(
+                                                Line1Part, @"\([\s_]*\)", match => "( " + DValue.LotNo + " )");
+                                        }
+                                        InsertToExcel(ref worksheet3, "C" + (RowS).ToString(), Line1Part);
+                                    }
+                                }
+                                if (PAGE4)
+                                {
+                                    InsertToExcel(ref worksheet4, "AD4", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet4, "AN4", cCheckBy1);
+                                    InsertToExcel(ref worksheet4, "AQ4", cCheckBy4);
+                                    //Step ตรวจสอบ//
+                                    InsertToExcel(ref worksheet4, "Y25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 0));
+                                    InsertToExcel(ref worksheet4, "AC25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 0));
+                                    InsertToExcel(ref worksheet4, "AG25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 0));
+                                    InsertToExcel(ref worksheet4, "AK25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 0));
+                                    InsertToExcel(ref worksheet4, "AO25", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 0));
+
+                                    InsertToExcel(ref worksheet4, "Y26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 1", 1));
+                                    InsertToExcel(ref worksheet4, "AC26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 2", 1));
+                                    InsertToExcel(ref worksheet4, "AG26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 3", 1));
+                                    InsertToExcel(ref worksheet4, "AK26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 4", 1));
+                                    InsertToExcel(ref worksheet4, "AO26", db.get_QC_CheckUserBoxNo(qh.QCNo, "ผู้ตรวจสอบ 5", 1));
+                                    //End Step//
+
+                                    E5 = Convert.ToDateTime(qh.CreateDate).ToString("dd") + " วัน " + Convert.ToDateTime(qh.CreateDate).ToString("MM") + " เดือน  " + Convert.ToDateTime(qh.CreateDate).ToString("yyyy") + " ปี";
+                                    InsertToExcel(ref worksheet4, "E5", E5);
+                                    InsertToExcel(ref worksheet4, "D4", qh.OrderQty); //Prod. Qty
+                                    InsertToExcel(ref worksheet4, "E4", db.get_QCSumQtyNG_RE(qh.QCNo, 1)); // NG
+                                    InsertToExcel(ref worksheet4, "G4", db.get_QCSumQtyNG_RE(qh.QCNo, 2)); //Rework
+                                    //InsertToExcel(ref worksheet, "I4", E5); //OK
+                                    //InsertToExcel(ref worksheet, "K4", E5); //Net NG    
+                                    RowS = 6;
+                                    foreach (var rd in GroupPartList)
+                                    {
+                                        RowS += 1;
+                                        InsertToExcel(ref worksheet4, "A" + (RowS).ToString(), rd.Seq);
+                                        InsertToExcel(ref worksheet4, "B" + (RowS).ToString(), rd.TopPic);
+                                        Line1Part = rd.SetData;
+                                        if (string.Equals(rd.TopPic, "LOT", StringComparison.OrdinalIgnoreCase) &&
+                                            !string.IsNullOrEmpty(Line1Part) && !string.IsNullOrEmpty(DValue.LotNo))
+                                        {
+                                            Line1Part = System.Text.RegularExpressions.Regex.Replace(
+                                                Line1Part, @"\([\s_]*\)", match => "( " + DValue.LotNo + " )");
+                                        }
+                                        InsertToExcel(ref worksheet4, "C" + (RowS).ToString(), Line1Part);
+                                    }
+                                }
+                            }
+
+                        }
+                        catch (Exception ex) { MessageBox.Show("first " + ex.Message); }
+                    }
+
+                    ////////////////////////////////////////
+
+                    int countA = 0;
+                    int CountB = 0;
+                    int CountC = 0;
+                    int CountD = 0;
+                    int TAG2 = 0;
+                    int CA = 0;
+                    int TG2 = 0;
+                    int NGA = 0;
+                    int NGB = 0;
+                    int NGC = 0;
+                    string TAGOf1 = "";
+                    string TAGOf2 = "";
+                    string TAGOf3 = "";
+
+                    int CountTAG = 0;
+                    var listPoint = db.sp_46_QCSelectWO_09_QCTAGSelect(QHNo).ToList();                                       
+                    CountTAG = listPoint.Count;
+                    if (listPoint.Count > 0)
+                    {
+                        foreach (var rs in listPoint)
+                        {
+                            countA += 1;
+                            if (countA > 40)
+                            {
+                                CountB += 1;
+                            }
+                            if (countA > 80)
+                            {
+                                CountC += 1;
+                            }
+                            if (countA > 120)
+                            {
+                                CountD += 1;
+                            }
+                            TG = 0;
+
+                            string[] PPTAG = rs.BarcodeTag.Split(',');
+                            TG = Convert.ToInt32(PPTAG[2]);
+                            TAG2 += TG;                           
+                            TG2 = 0;
+                            TG2 = Convert.ToInt32(db.get_QCSumQtyTAGNG(QHNo, rs.BarcodeTag, 3));
+
+                            if (listPoint.Count == countA)
+                            {
+                                NGA = TG;
+                                TAGOf1 = PPTAG[5];
+                            }
+                            if ((listPoint.Count - 1) == countA)
+                            {
+                                NGB = TG;
+                                TAGOf2 = PPTAG[5];
+                            }
+                            if ((listPoint.Count - 2) == countA)
+                            {
+                                NGC = TG;
+                                TAGOf3 = PPTAG[5];
+                            }
+                            row1 = 6;
+                            Seq = 0;
+                            var listPart = db.tb_QCGroupPartV3Temps.Where(q => q.FormISO.Equals(FromIS) && q.PartNo.Equals(DValue.CODE) && q.GroupPart.Trim().Equals("")).OrderBy(o => o.Seq).ToList();
+                            CA = listPart.Count();
+                            foreach (var rd in listPart)
+                            {
+                                row1 += 1;
+                                Seq += 1;
+                                if (!rd.SetData.Equals("") && row1 <= 18)
+                                {
+                                    try
+                                    {
+                                        var gValue = db.sp_46_QCGetValue5601(rs.BarcodeTag, QHNo, rd.Seq).FirstOrDefault();
+                                        PV = "P";
+                                        if (gValue.CountA > 0)
+                                        {
+                                            PV = "O";
+
+                                            if (gValue.CountA == 99)
+                                            {
+                                                PV = "";
+                                            }
+                                        }
+                                        //if (rd.Seq.Equals(9) && C9.Equals(""))
+                                        //{
+                                        //    PV = "";
+                                        //}
+                                        if (countA <= 40)
+                                        {                                          
+                                            InsertToExcel(ref worksheet, Getcolumn(countA + 4) + row1.ToString(), PV);
+                                        }
+                                        if (countA > 40 && countA <= 80)
+                                        {
+                                            InsertToExcel(ref worksheet2, Getcolumn(CountB + 4) + row1.ToString(), PV);
+                                        }
+                                        if (countA > 80 && countA <= 120)
+                                        {                                           
+                                            InsertToExcel(ref worksheet3, Getcolumn(CountC + 4) + row1.ToString(), PV);
+                                        }
+                                        if (countA > 120 && countA <= 160)
+                                        {
+                                            InsertToExcel(ref worksheet4, Getcolumn(CountD + 4) + row1.ToString(), PV);
+                                        }
+                                    }
+                                    catch { }
+                                    //catch (Exception ex) { MessageBox.Show("Mid " + ex.Message); }
+
+                                }
+                                //SumNG//       
+
+                                if (countA <= 40)
+                                {                 
+                                    InsertToExcel(ref worksheet, Getcolumn(countA + 4) + "20", (TG - TG2));
+                                    InsertToExcel(ref worksheet, Getcolumn(countA + 4) + "21", TG2);
+                                }
+                                else if (countA > 40 && countA <= 80)
+                                {
+                                    if (PAGE2)
+                                    {
+                                        InsertToExcel(ref worksheet2, Getcolumn(CountB + 4) + "20", (TG - TG2));
+                                        InsertToExcel(ref worksheet2, Getcolumn(CountB + 4) + "21", TG2);
+                                    }
+                                }
+                                else if (countA > 80 && countA <= 120)
+                                {
+                                    if (PAGE3)
+                                    {
+                                        InsertToExcel(ref worksheet3, Getcolumn(CountC + 4) + "20", (TG - TG2));
+                                        InsertToExcel(ref worksheet3, Getcolumn(CountC + 4) + "21", TG2);
+
+                                    }
+                                }
+                                else if (countA > 120 && countA <= 160)
+                                {
+                                    if (PAGE4)
+                                    {
+                                        InsertToExcel(ref worksheet4, Getcolumn(CountD + 4) + "20", (TG - TG2));
+                                        InsertToExcel(ref worksheet4, Getcolumn(CountD + 4) + "21", TG2);
+                                    }
+                                }
+
+                            }//foreach 
+                             //}//cunt A //Page 1 End
+                        }//for
+
+                        ////NGQty and Remark//
+                        int RM = 0;
+                        int TNG1 = 0;
+                        int TNG2 = 0;
+                        int TNG3 = 0;
+                        tb_QCProblem qcp = db.tb_QCProblems.Where(p => p.QCNo.Equals(QHNo) && !p.NGQty.Equals(0)).FirstOrDefault();
+                        if (qcp != null)
+                        {
+                            var tgf = db.tb_QCTAGs.Where(s => s.QCNo.Equals(QHNo)).ToList();
+                            foreach (var tf in tgf)
+                            {
+                                if (tf.ofTAG.Equals(TAGOf1))
+                                {
+                                    TNG1 = Convert.ToInt32(tf.NGQty);
+                                }
+                                else if (tf.ofTAG.Equals(TAGOf2))
+                                {
+                                    TNG2 = Convert.ToInt32(tf.NGQty);
+                                }
+                                else if (tf.ofTAG.Equals(TAGOf3))
+                                {
+                                    TNG3 = Convert.ToInt32(tf.NGQty);
+                                }
+                            }
+
+                            if (countA <= 40)
+                            {   //NG Qty//                
+                                InsertToExcel(ref worksheet, "C19", qcp.ProblemName);
+                                ///////////////////////////////
+                                if (qcp.NGQty > 0)
+                                {
+                                    if (NGA < (qcp.NGQty + TNG1))
+                                    {                                        
+                                        InsertToExcel(ref worksheet, Getcolumn(countA + 4) + "19", "O");
+                                        InsertToExcel(ref worksheet, Getcolumn(countA + 4) + "20", 0);
+                                        InsertToExcel(ref worksheet, Getcolumn(countA + 4) + "21",NGA);
+                                        RM = (Convert.ToInt32(qcp.NGQty) + TNG1) - NGA;
+                                        if (RM > 0)
+                                        {
+                                            if (NGB < (RM + TNG2))
+                                            {                                                
+                                                InsertToExcel(ref worksheet, Getcolumn((countA -1) + 4) + "19", "O");
+                                                InsertToExcel(ref worksheet, Getcolumn((countA -1) + 4) + "20", 0);
+                                                InsertToExcel(ref worksheet, Getcolumn((countA -1) + 4) + "21", NGB);
+                                                RM = (RM + TNG2) - NGB;
+                                                if (RM > 0)
+                                                {
+                                                    if (NGC < (RM + TNG3))
+                                                    {                                                        
+                                                        InsertToExcel(ref worksheet, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                        InsertToExcel(ref worksheet, Getcolumn((countA - 2) + 4) + "20", 0);
+                                                        InsertToExcel(ref worksheet, Getcolumn((countA - 2) + 4) + "21", NGC);
+                                                    }
+                                                    else
+                                                    {                                                        
+                                                        InsertToExcel(ref worksheet, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                        InsertToExcel(ref worksheet, Getcolumn((countA - 2) + 4) + "20", NGC - (RM + TNG3));
+                                                        InsertToExcel(ref worksheet, Getcolumn((countA - 2) + 4) + "21", RM + TNG3);
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {                                                
+                                                InsertToExcel(ref worksheet, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                InsertToExcel(ref worksheet, Getcolumn((countA - 1) + 4) + "20", NGB - (RM + TNG2));
+                                                InsertToExcel(ref worksheet, Getcolumn((countA - 1) + 4) + "21", (RM + TNG2));
+                                            }
+                                        }
+
+
+                                    }
+                                    else
+                                    {                                     
+                                        InsertToExcel(ref worksheet, Getcolumn((countA - 0) + 4) + "19", "O");
+                                        InsertToExcel(ref worksheet, Getcolumn((countA - 0) + 4) + "20", NGA - (qcp.NGQty + TNG1));
+                                        InsertToExcel(ref worksheet, Getcolumn((countA - 0) + 4) + "21", (qcp.NGQty + TNG1));
+
+                                    }
+
+                                }
+
+                            }
+                            else if (countA > 40 && countA <= 80)
+                            {
+                                if (PAGE2)
+                                {
+                                    //NG Qty//                                   
+                                    InsertToExcel(ref worksheet2, "C19", qcp.ProblemName);
+                                    if (qcp.NGQty > 0)
+                                    {
+                                        if (NGA < (qcp.NGQty + TNG1))
+                                        {                                           
+                                            InsertToExcel(ref worksheet2, Getcolumn(countA + 4) + "19", "O");
+                                            InsertToExcel(ref worksheet2, Getcolumn(countA + 4) + "20", 0);
+                                            InsertToExcel(ref worksheet2, Getcolumn(countA + 4) + "21", NGA);
+                                            RM = (Convert.ToInt32(qcp.NGQty) + TNG1) - NGA;
+                                            if (RM > 0)
+                                            {
+                                                if (NGB < (RM + TNG2))
+                                                {
+                                                    
+                                                    InsertToExcel(ref worksheet2, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                    InsertToExcel(ref worksheet2, Getcolumn((countA - 1) + 4) + "20", 0);
+                                                    InsertToExcel(ref worksheet2, Getcolumn((countA - 1) + 4) + "21", NGB);
+
+                                                    RM = (RM + TNG2) - NGB;
+                                                    if (RM > 0)
+                                                    {
+                                                        if (NGC < (RM + TNG3))
+                                                        {
+                                                            
+                                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 2) + 4) + "20", 0);
+                                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 2) + 4) + "21", NGC);
+                                                        }
+                                                        else
+                                                        {                                                            
+                                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 2) + 4) + "20", NGC - (RM + TNG3));
+                                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 2) + 4) + "21", RM + TNG3);
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {                                                    
+                                                    InsertToExcel(ref worksheet2, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                    InsertToExcel(ref worksheet2, Getcolumn((countA - 1) + 4) + "20", NGB - (RM + TNG2));
+                                                    InsertToExcel(ref worksheet2, Getcolumn((countA - 1) + 4) + "21", (RM + TNG2));
+                                                }
+                                            }
+
+
+                                        }
+                                        else
+                                        {                                           
+                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 0) + 4) + "19", "O");
+                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 0) + 4) + "20", NGA - (qcp.NGQty + TNG1));
+                                            InsertToExcel(ref worksheet2, Getcolumn((countA - 0) + 4) + "21", (qcp.NGQty + TNG1));
+                                        }
+
+                                    }
+                                }
+                            }
+                            else if (countA > 80 && countA <= 120)
+                            {
+                                if (PAGE3)
+                                {
+                                    //NG Qty//                                   
+                                    InsertToExcel(ref worksheet3, "C19", qcp.ProblemName);
+                                    if (qcp.NGQty > 0)
+                                    {
+                                        if (NGA < (qcp.NGQty + TNG1))
+                                        {                                            
+                                            InsertToExcel(ref worksheet3, Getcolumn(countA + 4) + "19", "O");
+                                            InsertToExcel(ref worksheet3, Getcolumn(countA + 4) + "20", 0);
+                                            InsertToExcel(ref worksheet3, Getcolumn(countA + 4) + "21", NGA);
+                                            RM = (Convert.ToInt32(qcp.NGQty) + TNG1) - NGA;
+                                            if (RM > 0)
+                                            {
+                                                if (NGB < (RM + TNG2))
+                                                {                                                   
+
+                                                    InsertToExcel(ref worksheet3, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                    InsertToExcel(ref worksheet3, Getcolumn((countA - 1) + 4) + "20", 0);
+                                                    InsertToExcel(ref worksheet3, Getcolumn((countA - 1) + 4) + "21", NGB);
+                                                    RM = (RM + TNG2) - NGB;
+                                                    if (RM > 0)
+                                                    {
+                                                        if (NGC < (RM + TNG3))
+                                                        {                                                           
+                                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 2) + 4) + "20", 0);
+                                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 2) + 4) + "21", NGC);
+                                                        }
+                                                        else
+                                                        {                                                           
+                                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 2) + 4) + "20", NGC - (RM + TNG3));
+                                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 2) + 4) + "21", RM + TNG3);
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {                                                    
+                                                    InsertToExcel(ref worksheet3, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                    InsertToExcel(ref worksheet3, Getcolumn((countA - 1) + 4) + "20", NGB - (RM + TNG2));
+                                                    InsertToExcel(ref worksheet3, Getcolumn((countA - 1) + 4) + "21", (RM + TNG2));
+                                                }
+                                            }
+
+
+                                        }
+                                        else
+                                        {                                            
+                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 0) + 4) + "19", "O");
+                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 0) + 4) + "20", NGA - (qcp.NGQty + TNG1));
+                                            InsertToExcel(ref worksheet3, Getcolumn((countA - 0) + 4) + "21", (qcp.NGQty + TNG1));
+                                        }
+
+                                    }
+                                }
+                            }
+                            else if (countA > 120 && countA <= 160)
+                            {
+                                if (PAGE4)
+                                {
+                                    //NG Qty//                                    
+                                    InsertToExcel(ref worksheet4, "C19", qcp.ProblemName);
+
+                                    if (qcp.NGQty > 0)
+                                    {
+                                        if (NGA < (qcp.NGQty + TNG1))
+                                        {                                           
+                                            InsertToExcel(ref worksheet4, Getcolumn(countA + 4) + "19", "O");
+                                            InsertToExcel(ref worksheet4, Getcolumn(countA + 4) + "20", 0);
+                                            InsertToExcel(ref worksheet4, Getcolumn(countA + 4) + "21", NGA);
+                                            RM = (Convert.ToInt32(qcp.NGQty) + TNG1) - NGA;
+                                            if (RM > 0)
+                                            {
+                                                if (NGB < (RM + TNG2))
+                                                {                                                    
+                                                    InsertToExcel(ref worksheet4, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                    InsertToExcel(ref worksheet4, Getcolumn((countA - 1) + 4) + "20", 0);
+                                                    InsertToExcel(ref worksheet4, Getcolumn((countA - 1) + 4) + "21", NGB);
+                                                    RM = (RM + TNG2) - NGB;
+                                                    if (RM > 0)
+                                                    {
+                                                        if (NGC < (RM + TNG3))
+                                                        {                                                           
+                                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 2) + 4) + "20", 0);
+                                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 2) + 4) + "21", NGC);
+                                                        }
+                                                        else
+                                                        {                                                            
+                                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 2) + 4) + "19", "O");
+                                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 2) + 4) + "20", NGC - (RM + TNG3));
+                                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 2) + 4) + "21", RM + TNG3);
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {                                                   
+                                                    InsertToExcel(ref worksheet4, Getcolumn((countA - 1) + 4) + "19", "O");
+                                                    InsertToExcel(ref worksheet4, Getcolumn((countA - 1) + 4) + "20", NGB - (RM + TNG2));
+                                                    InsertToExcel(ref worksheet4, Getcolumn((countA - 1) + 4) + "21", (RM + TNG2));
+                                                }
+                                            }
+
+
+                                        }
+                                        else
+                                        {                                            
+                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 0) + 4) + "19", "O");
+                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 0) + 4) + "20", NGA - (qcp.NGQty + TNG1));
+                                            InsertToExcel(ref worksheet4, Getcolumn((countA - 0) + 4) + "21", (qcp.NGQty + TNG1));
+                                        }
+
+                                    }
+                                }
+                            }
+                        }
+
+                        ////// PC Check ///
+                    }
+
+
+
+                }
+
+                excelBook.SaveAs(tempfile);
+                excelBook.Close(false);
+                excelApp.Quit();
+                releaseObject(worksheet);
+                releaseObject(worksheet2);
+                releaseObject(worksheet3);
+                releaseObject(excelBook);
+                releaseObject(excelApp);
+
+                Marshal.FinalReleaseComObject(worksheet);
+                Marshal.FinalReleaseComObject(worksheet2);
+                Marshal.FinalReleaseComObject(worksheet3);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet2);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet3);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(excelBook);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(excelApp);
+
+                GC.GetTotalMemory(false);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+                GC.GetTotalMemory(true);
+                System.Diagnostics.Process.Start(tempfile);
+
+            }
+            catch (Exception ex) { MessageBox.Show("last " + ex.Message); }
+        }
+
+        public static void PrintFMPD001Version3(string WO, string PartNo, string QCNo1, string FromIS)
+        {
+            try
+            {
+                try
+                {
+                    string DATA = AppDomain.CurrentDomain.BaseDirectory;
+                    string LineNo = "TW01";
+
+                    string tempPath = System.IO.Path.GetTempPath();
+                    string FileName = "FM-PD-001_STD_230226.xlsx";
+
+                    string TypeReport = GetReportName("STD.Base", PartNo, FromIS).ToUpper();
+                    string TypeReport2 = TypeReport;
+
+                    if (TypeReport.Equals("STD.PPC"))
+                    {
+                        FileName = "FM-PD-001_STDPPC_230226.xlsx";
+                    }
+                    if (TypeReport.Equals("SPG"))
+                    {
+                        FileName = "FM-PD-001_SPG_230226.xlsx";
+                    }
+
+                    string tempfile = tempPath + FileName;
+                    DATA = DATA + @"QC\" + FileName;
+                    if (File.Exists(tempfile))
+                    {
+                        try
+                        {
+                            File.Delete(tempfile);
+                        }
+                        catch { }
+                    }
+
+                    //Check Version
+                    Excel.Application excelApp = new Excel.Application();
+                    Excel.Workbook excelBook = excelApp.Workbooks.Open(
+                      DATA, 0, true, 5,
+                      "", "", true, Excel.XlPlatform.xlWindows, "\t", false, false,
+                      0, true);
+                    Excel.Sheets sheets = excelBook.Worksheets;
+                    Excel.Worksheet worksheet = (Excel.Worksheet)sheets.get_Item(1);
+
+                    // progressBar1.Maximum = 51;
+                    // progressBar1.Minimum = 1;
+                    //int row1 = 22;
+                    //int row2 = 22;
+                    //int Seq = 0;
+                    //int seq2 = 22;
+                    //int CountRow = 0;
+                    string cIssueBy1 = "";
+                    string cIssueBy2 = "";
+                    string cIssueBy3 = "";
+                    string cIssueBy4 = "";
+
+                    string cCheckBy1 = "";
+                    string cCheckBy2 = "";
+                    string cCheckBy3 = "";
+
+                    string cCheckByF1 = "";
+                    string cCheckByF2 = "";
+                    string cCheckByF3 = "";
+
+                    string PV = "P";
+                    string QHNo = QCNo1;
+                    string FormISO = FromIS;
+                    string lotNo = "";
+                    string DN = "";
+                    string SymBo = "～";
+                    LoadToTempVersion(QCNo1);
+                    using (DataClasses1DataContext db = new DataClasses1DataContext())
+                    {
+                        //string Value1 = "";
+                        //string Value2 = "";
+                        //string LotNo = "";
+                        ///////////////SETValue/////////////////
+                        var DValue = db.sp_46_QCSelectWO_01(WO).FirstOrDefault();
+                        if (DValue != null)
+                        {
+                            DN = DValue.DayNight;
+                            lotNo = DValue.LotNo;
+                            string D3 = db.QC_GetLineName(PartNo);// GetSetDataLine(PartNo, FromIS);
+                            if (D3 != "")
+                            {
+                                InsertToExcel(ref worksheet, "D3", D3);
+                            }
+
+                            InsertToExcel(ref worksheet, "I5", GetSetDataDWG(PartNo, FromIS));
+                            InsertToExcel(ref worksheet, "AF1", GetSetDataCust(PartNo, FromIS));
+                            InsertToExcel(ref worksheet, "L49", GetSetDataLB(PartNo, FromIS, "LABEL"));
+                            InsertToExcel(ref worksheet, "P3", DValue.CODE.ToString());
+                            InsertToExcel(ref worksheet, "P5", DValue.NAME.ToString());
+                            InsertToExcel(ref worksheet, "D5", DValue.PORDER.ToString());
+                            InsertToExcel(ref worksheet, "D7", DValue.DeliveryDate);
+                            InsertToExcel(ref worksheet, "D9", DValue.LotNo.ToString());
+                            InsertToExcel(ref worksheet, "D11", DValue.OrderQty.ToString());
+                            var gTime = db.sp_46_QCGetValue2601_Time(WO).ToList();
+                            if (gTime.Count > 0)
+                            {
+                                var g = gTime.FirstOrDefault();
+                                DateTime Chtime = Convert.ToDateTime(g.BomTime);
+                                DateTime Chtime2 = Convert.ToDateTime(g.PrintTime);
+
+                                if (g.BomTime2 != "")
+                                    Chtime = Convert.ToDateTime(g.BomTime2);
+
+
+                                if (g.BomTime == g.PrintTime)
+                                {
+                                    Chtime2 = Convert.ToDateTime(g.PrintTime).AddMinutes(30);
+                                }
+                                InsertToExcel(ref worksheet, "AB9", Math.Abs(Convert.ToDecimal((Chtime - Chtime2).TotalMinutes)).ToString("####") + " นาที");
+                                if (!g.StartTime.Equals(""))
+                                {
+                                    InsertToExcel(ref worksheet, "N7", Convert.ToDateTime(Chtime2).ToString("HH:mm"));
+                                    InsertToExcel(ref worksheet, "AA7", Convert.ToDateTime(g.EndTime).ToString("HH:mm"));
+                                    InsertToExcel(ref worksheet, "O9", "'" + Convert.ToDateTime(Chtime).ToString("HH:mm") + " " + SymBo + " " + Convert.ToDateTime(Chtime2).ToString("HH:mm"));
+                                }
+                            }
+                            try
+                            {
+                                tb_QCHD qh = db.tb_QCHDs.Where(w => w.QCNo.Equals(QCNo1)).FirstOrDefault();
+                                if (qh != null)
+                                {
+                                    //////////Find UserName////////////
+                                    var uc = db.tb_QCCheckUsers.Where(u => u.QCNo.Equals(QCNo1)).ToList();
+                                    int r1 = 0;
+                                    int r2 = 0;
+                                    int r3 = 0;
+                                    int rr1 = 0;
+                                    int rr2 = 0;
+                                    int rr3 = 0;
+                                    foreach (var rd in uc)
+                                    {
+                                        DN = rd.DayN;// dbShowData.CheckDayN(Convert.ToDateTime(rd.ScanDate));
+                                        if (DN.Equals("D"))
+                                        {
+                                            if (rd.UDesc.Equals("ผู้จัดทำเอกสาร"))
+                                                cIssueBy1 = rd.UserName;
+                                            if (rd.UDesc.Equals("ผู้ตรวจสอบก่อนผลิต"))
+                                                cIssueBy2 = rd.UserName;
+                                        }
+                                        else //N
+                                        {
+                                            if (rd.UDesc.Equals("ผู้จัดทำเอกสาร"))
+                                                cIssueBy3 = rd.UserName;
+                                            if (rd.UDesc.Equals("ผู้ตรวจสอบก่อนผลิต"))
+                                                cIssueBy4 = rd.UserName;
+                                        }
+                                    }
+
+                                    InsertToExcel(ref worksheet, "AE10", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet, "AE5", "1. " + cIssueBy1);
+                                    InsertToExcel(ref worksheet, "AE7", "2. " + cIssueBy2);
+                                    InsertToExcel(ref worksheet, "AF5", "1. " + cIssueBy3);
+                                    InsertToExcel(ref worksheet, "AF7", "2. " + cIssueBy4);
+
+                                    if (TypeReport.Equals("STD.PPC"))
+                                    {
+                                        //Main Line
+                                        InsertToExcel(ref worksheet, "E23", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "D"));
+                                        InsertToExcel(ref worksheet, "F23", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "N"));
+
+                                        InsertToExcel(ref worksheet, "E30", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
+                                        InsertToExcel(ref worksheet, "F30", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
+
+                                        InsertToExcel(ref worksheet, "E39", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "D"));
+                                        InsertToExcel(ref worksheet, "F39", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "N"));
+
+                                        //Sub Line
+                                        InsertToExcel(ref worksheet, "L56", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 1", "D"));
+                                        InsertToExcel(ref worksheet, "S56", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 1", "N"));
+
+                                        InsertToExcel(ref worksheet, "L57", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 2", "D"));
+                                        InsertToExcel(ref worksheet, "S57", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 2", "N"));
+
+                                        InsertToExcel(ref worksheet, "L58", db.get_QC_UserNameScan(qh.QCNo, "พนักงานประกอบ SUB LINE", "D"));
+                                        InsertToExcel(ref worksheet, "S58", db.get_QC_UserNameScan(qh.QCNo, "พนักงานประกอบ SUB LINE", "N"));
+
+                                        InsertToExcel(ref worksheet, "L59", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานประกอบ SUB LINE", "D"));
+                                        InsertToExcel(ref worksheet, "S59", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานประกอบ SUB LINE", "N"));
+
+                                        InsertToExcel(ref worksheet, "L60", db.get_QC_UserNameScan(qh.QCNo, "พนักงานขัน Plug", "D"));
+                                        InsertToExcel(ref worksheet, "S60", db.get_QC_UserNameScan(qh.QCNo, "พนักงานขัน Plug", "N"));
+
+                                        InsertToExcel(ref worksheet, "L61", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานขัน Plug", "D"));
+                                        InsertToExcel(ref worksheet, "S61", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานขัน Plug", "N"));
+
+                                        //ตอก Lot//
+
+
+                                        InsertToExcel(ref worksheet, "AE40", db.get_QC_DATAPoint_AG(qh.WONo, 39));
+                                        InsertToExcel(ref worksheet, "AE47", db.get_QC_DATAPoint_AG(qh.WONo, 44));
+                                        InsertToExcel(ref worksheet, "AE48", db.get_QC_DATAPoint_AG(qh.WONo, 45));
+
+
+                                    }
+                                    else if (TypeReport.Equals("SPG"))
+                                    {
+                                        //InsertToExcel(ref worksheet, "E23", db.get_QC_UserNameScan(qh.QCNo, "ขัน Plug", "D"));
+                                        //InsertToExcel(ref worksheet, "F23", db.get_QC_UserNameScan(qh.QCNo, "ขัน Plug", "N"));
+                                        //InsertToExcel(ref worksheet, "E27", db.get_QC_UserNameScan(qh.QCNo, "Sub Line", "D"));
+                                        //InsertToExcel(ref worksheet, "F27", db.get_QC_UserNameScan(qh.QCNo, "Sub Line", "N"));
+                                        //InsertToExcel(ref worksheet, "E31", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "D"));
+                                        //InsertToExcel(ref worksheet, "F31", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "N"));
+
+                                        //InsertToExcel(ref worksheet, "E35", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
+                                        //InsertToExcel(ref worksheet, "F35", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
+
+                                        //InsertToExcel(ref worksheet, "E39", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "D"));
+                                        //InsertToExcel(ref worksheet, "F39", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "N"));
+
+                                        InsertToExcel(ref worksheet, "E23", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "D"));
+                                        InsertToExcel(ref worksheet, "F23", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "N"));
+
+                                        InsertToExcel(ref worksheet, "E30", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
+                                        InsertToExcel(ref worksheet, "F30", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
+
+                                        InsertToExcel(ref worksheet, "E38", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "D"));
+                                        InsertToExcel(ref worksheet, "F38", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "N"));
+
+
+                                        //Sub Line
+                                        InsertToExcel(ref worksheet, "L55", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 1", "D"));
+                                        InsertToExcel(ref worksheet, "S55", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 1", "N"));
+
+                                        InsertToExcel(ref worksheet, "L56", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 2", "D"));
+                                        InsertToExcel(ref worksheet, "S56", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 2", "N"));
+
+                                        InsertToExcel(ref worksheet, "L57", db.get_QC_UserNameScan(qh.QCNo, "พนักงานประกอบ SUB LINE", "D"));
+                                        InsertToExcel(ref worksheet, "S57", db.get_QC_UserNameScan(qh.QCNo, "พนักงานประกอบ SUB LINE", "N"));
+                                        InsertToExcel(ref worksheet, "L58", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานประกอบ SUB LINE", "D"));
+                                        InsertToExcel(ref worksheet, "S58", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานประกอบ SUB LINE", "N"));
+
+                                        InsertToExcel(ref worksheet, "L59", db.get_QC_UserNameScan(qh.QCNo, "พนักงานขัน Plug", "D"));
+                                        InsertToExcel(ref worksheet, "S59", db.get_QC_UserNameScan(qh.QCNo, "พนักงานขัน Plug", "N"));
+                                        InsertToExcel(ref worksheet, "L60", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานขัน Plug", "D"));
+                                        InsertToExcel(ref worksheet, "S60", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานขัน Plug", "N"));
+
+                                        //ตอก Lot//
+                                        InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(qh.WONo, 35));
+                                        InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(qh.WONo, 36));
+
+                                        InsertToExcel(ref worksheet, "AE45", db.get_QC_DATAPoint_AG(qh.WONo, 45));
+                                        InsertToExcel(ref worksheet, "AE46", db.get_QC_DATAPoint_AG(qh.WONo, 46));
+                                        InsertToExcel(ref worksheet, "AE47", db.get_QC_DATAPoint_AG(qh.WONo, 47));
+
+
+                                    }
+                                    else if (TypeReport.ToUpper().Equals("STD.BASE"))
+                                    {
+                                        InsertToExcel(ref worksheet, "E23", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "D"));
+                                        InsertToExcel(ref worksheet, "F23", db.get_QC_UserNameScan(qh.QCNo, "Stamp Lot /ประกอบ", "N"));
+
+                                        InsertToExcel(ref worksheet, "E30", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
+                                        InsertToExcel(ref worksheet, "F30", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
+
+                                        InsertToExcel(ref worksheet, "E39", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "D"));
+                                        InsertToExcel(ref worksheet, "F39", db.get_QC_UserNameScan(qh.QCNo, "ตรวจสอบท้ายไลน์", "N"));
+
+                                        //Sub Line
+                                        InsertToExcel(ref worksheet, "L56", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 1", "D"));
+                                        InsertToExcel(ref worksheet, "S56", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 1", "N"));
+
+                                        InsertToExcel(ref worksheet, "L57", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 2", "D"));
+                                        InsertToExcel(ref worksheet, "S57", db.get_QC_UserNameScan(qh.QCNo, "พนักงานตรวจสอบ SUB LINE 2", "N"));
+
+                                        InsertToExcel(ref worksheet, "L58", db.get_QC_UserNameScan(qh.QCNo, "พนักงานประกอบ SUB LINE", "D"));
+                                        InsertToExcel(ref worksheet, "S58", db.get_QC_UserNameScan(qh.QCNo, "พนักงานประกอบ SUB LINE", "N"));
+                                        InsertToExcel(ref worksheet, "L59", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานประกอบ SUB LINE", "D"));
+                                        InsertToExcel(ref worksheet, "S59", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานประกอบ SUB LINE", "N"));
+
+                                        InsertToExcel(ref worksheet, "L60", db.get_QC_UserNameScan(qh.QCNo, "พนักงานขัน Plug", "D"));
+                                        InsertToExcel(ref worksheet, "S60", db.get_QC_UserNameScan(qh.QCNo, "พนักงานขัน Plug", "N"));
+
+                                        InsertToExcel(ref worksheet, "L61", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานขัน Plug", "D"));
+                                        InsertToExcel(ref worksheet, "S61", db.get_QC_UserNameScanTime(qh.QCNo, "พนักงานขัน Plug", "N"));
+
+                                        //ตอก Lot//
+                                        InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(qh.WONo, 35));
+                                        InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(qh.WONo, 36));
+
+                                        InsertToExcel(ref worksheet, "AE44", db.get_QC_DATAPoint_AG(qh.WONo, 44));
+                                        InsertToExcel(ref worksheet, "AE45", db.get_QC_DATAPoint_AG(qh.WONo, 45));
+                                        InsertToExcel(ref worksheet, "AE46", db.get_QC_DATAPoint_AG(qh.WONo, 46));
+
+
+                                    }
+                                    //Find CountPD
+                                    /////////////////////////////
+
+                                    /////////////////////////////
+                                    var co = db.tb_QCCountPDs.Where(c => c.WONo.Equals(WO)).OrderBy(o => o.Seq).ToList();
+                                    foreach (var rd in co)
+                                    {
+                                        if (TypeReport.Equals("SPG"))
+                                        {
+                                            if (rd.DayN.Equals("D"))
+                                            {
+                                                InsertToExcel(ref worksheet, "F" + (62 + rd.Seq).ToString(), rd.A1);
+                                            }
+                                            else
+                                            {
+                                                InsertToExcel(ref worksheet, "H" + (62 + rd.Seq).ToString(), rd.A1);
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if (rd.DayN.Equals("D"))
+                                            {
+                                                InsertToExcel(ref worksheet, "F" + (63 + rd.Seq).ToString(), rd.A1);
+                                            }
+                                            else
+                                            {
+                                                InsertToExcel(ref worksheet, "H" + (63 + rd.Seq).ToString(), rd.A1);
+                                            }
+                                        }
+
+                                    }
+                                    //Find Problem//
+
+                                    tb_QCProblem pb = db.tb_QCProblems.Where(p => p.QCNo.Equals(QHNo)).FirstOrDefault();
+                                    if (pb != null)
+                                    {
+                                        if (pb.TypeProblem.Equals("Man"))
+                                        {
+                                            InsertToExcel(ref worksheet, "F13", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Machine"))
+                                        {
+                                            InsertToExcel(ref worksheet, "I13", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Method"))
+                                        {
+                                            InsertToExcel(ref worksheet, "M13", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Material"))
+                                        {
+                                            InsertToExcel(ref worksheet, "P13", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Other"))
+                                        {
+                                            InsertToExcel(ref worksheet, "S13", "P");
+                                            InsertToExcel(ref worksheet, "X13", pb.TypeRemark);
+                                        }
+                                        InsertToExcel(ref worksheet, "E14", pb.ProblemSeeBy);
+                                        InsertToExcel(ref worksheet, "N14", pb.ProblemName);
+                                        InsertToExcel(ref worksheet, "AC14", pb.ProblemWare);
+                                        InsertToExcel(ref worksheet, "E15", pb.ProblemTime);
+                                        InsertToExcel(ref worksheet, "N15", pb.ProblemWhy);
+                                        InsertToExcel(ref worksheet, "E17", pb.ProblemFix);
+                                        InsertToExcel(ref worksheet, "V18", pb.FixBy);
+                                        InsertToExcel(ref worksheet, "AE18", pb.CheckBy);
+
+                                    }
+                                    ////Scan Time///
+                                    var urList = db.tb_QCCheckUserTimes.Where(p => p.QCNo.Equals(QCNo1) && !p.BoxNo.Equals("")).ToList();
+                                    if (urList.Count > 0)
+                                    {
+                                        if (TypeReport.Equals("SPG"))
+                                        {
+                                            foreach (var rd in urList)
+                                            {
+
+                                                if (rd.UDesc.Equals("ประกอบ"))
+                                                {
+                                                    InsertToExcel(ref worksheet, CheckColumnTime(rd.BoxNo) + "51", rd.UserName);
+                                                }
+                                                else if (rd.UDesc.Equals("Test Leak"))
+                                                {
+                                                    InsertToExcel(ref worksheet, CheckColumnTime(rd.BoxNo) + "52", rd.UserName);
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref worksheet, CheckColumnTime(rd.BoxNo) + "53", rd.UserName);
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            foreach (var rd in urList)
+                                            {
+
+                                                if (rd.UDesc.Equals("ประกอบ"))
+                                                {
+                                                    InsertToExcel(ref worksheet, CheckColumnTime(rd.BoxNo) + "52", rd.UserName);
+                                                }
+                                                else if (rd.UDesc.Equals("Test Leak"))
+                                                {
+                                                    InsertToExcel(ref worksheet, CheckColumnTime(rd.BoxNo) + "53", rd.UserName);
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref worksheet, CheckColumnTime(rd.BoxNo) + "54", rd.UserName);
+                                                }
+                                            }
+                                        }
+
+                                    }
+                                    ////////////////
+
+                                    ////Set Topic//
+                                    //Step 1
+                                    int cRow = 22;
+                                    int IR = 0;
+                                    string Ppart = "";
+                                    string Pparg2 = "";
+
+                                    //for (int II = 1; II <= 26; II++)
+                                    //{
+
+                                    //    cRow += 1;
+                                    //    if (II <26)
+                                    //    {
+                                    //        Ppart = db.get_QC_SetDataMasterX(qh.FormISO, qh.PartNo, II - 2);
+                                    //        Pparg2 = db.get_QC_SetDataMasterX(qh.FormISO, qh.PartNo, II - 2);
+
+                                    //        InsertToExcel(ref worksheet, "G" + cRow.ToString(), Ppart);
+                                    //        InsertToExcel(ref worksheet, "L" + cRow.ToString(), Pparg2);
+
+                                    //        var rds = db.sp_46_QCGetValue2601(qh.WONo, Ppart).FirstOrDefault();
+                                    //        if (rds != null)
+                                    //        {
+                                    //            InsertToExcel(ref worksheet, "Q" + cRow.ToString(), rds.DayN);
+                                    //            InsertToExcel(ref worksheet, "R" + cRow.ToString(), rds.NightN);
+                                    //            InsertToExcel(ref worksheet, "S" + cRow.ToString(), rds.Lot);
+                                    //        }
+                                    //    }                                    
+
+                                    //}
+                                    //  var QCP = db.sp_46_QCSelectWO_13_GroupPart(qh.WONo).ToList();
+                                    var QCP1 = db.tb_ProductionRMs.Where(p => p.OrderNo.Equals(qh.WONo)).ToList();
+                                    cRow = 22;
+                                    foreach (var rx in QCP1)
+                                    {
+                                        Ppart = "";
+                                        Pparg2 = "";
+
+                                        cRow += 1;
+                                        if (cRow < 49)
+                                        {
+                                            // MOLYBDENUM GREASE (S - GREASE)                                           
+                                            Ppart = rx.PartNoRM;
+                                            Pparg2 = db.getItemNo(rx.PartNoRM);
+                                            if (rx.PartNoRM.ToUpper().Contains("MOLYBDENUM") || rx.PartNoRM.ToUpper().Contains("DYNAMAX") || rx.PartNoRM.ToUpper().Contains("LOCTITE") || rx.PartNoRM.ToUpper().Contains("COSMO"))
+                                            {
+                                                // Pparg2 = rx.PartNo;
+                                                //if (rx.PartNo.ToUpper().Contains("MOLYBDENUM"))                                                    
+                                                //     Ppart = db.get_QC_SetDataMaster(qh.FormISO, qh.PartNo, 21);
+                                                //if (rx.PartNo.ToUpper().Contains("DYNAMAX"))
+                                                //    Ppart = db.get_QC_SetDataMaster(qh.FormISO, qh.PartNo, 22);
+                                                //if (rx.PartNo.ToUpper().Contains("LOCTITE"))
+                                                //    Ppart = db.get_QC_SetDataMaster(qh.FormISO, qh.PartNo, 23);
+
+                                                Pparg2 = "";
+                                            }
+                                            if (Pparg2 != "")
+                                            {
+                                                InsertToExcel(ref worksheet, "G" + cRow.ToString(), Pparg2);
+                                                InsertToExcel(ref worksheet, "L" + cRow.ToString(), Ppart);
+                                                Ppart = rx.PartNoRM;
+                                                var rds = db.sp_46_QCGetValue2601(qh.WONo, Ppart).FirstOrDefault();
+                                                if (rds != null)
+                                                {
+                                                    InsertToExcel(ref worksheet, "Q" + cRow.ToString(), rds.DayN);
+                                                    InsertToExcel(ref worksheet, "R" + cRow.ToString(), rds.NightN);
+                                                    InsertToExcel(ref worksheet, "S" + cRow.ToString(), rds.Lot);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    Ppart = "";
+                                    Ppart = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 24);
+                                    if (!Ppart.Equals(""))
+                                    {
+                                        InsertToExcel(ref worksheet, "L49", Ppart);
+                                    }
+
+                                    string Ppart1 = "";
+                                    string Ppart2 = "";
+                                    string Ppart3 = "";
+                                    if (TypeReport.Equals("SPG"))
+                                    {
+                                        Ppart1 = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 21).Trim();
+                                        Ppart2 = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 22).Trim();
+                                        Ppart3 = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 23).Trim();
+
+                                        InsertToExcel(ref worksheet, "L45", Ppart1);
+                                        InsertToExcel(ref worksheet, "L46", Ppart2);
+                                        InsertToExcel(ref worksheet, "L47", Ppart3);
+
+                                        Ppart1 = "";
+                                        Ppart2 = "";
+                                        Ppart3 = "";
+                                        Ppart1 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 21).Trim();
+                                        Ppart2 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 22).Trim();
+                                        Ppart3 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 23).Trim();
+
+                                        InsertToExcel(ref worksheet, "G45", Ppart1);
+                                        InsertToExcel(ref worksheet, "G46", Ppart2);
+                                        InsertToExcel(ref worksheet, "G47", Ppart3);
+
+                                        var rds1 = db.sp_46_QCGetValue2601(qh.WONo, Ppart1).FirstOrDefault();
+                                        if (rds1 != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q45", rds1.DayN);
+                                            InsertToExcel(ref worksheet, "R45", rds1.NightN);
+                                            InsertToExcel(ref worksheet, "S45", rds1.Lot);
+                                        }
+
+                                        var rds2 = db.sp_46_QCGetValue2601(qh.WONo, Ppart2).FirstOrDefault();
+                                        if (rds2 != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q46", rds2.DayN);
+                                            InsertToExcel(ref worksheet, "R46", rds2.NightN);
+                                            InsertToExcel(ref worksheet, "S46", rds2.Lot);
+                                        }
+
+                                        var rds3 = db.sp_46_QCGetValue2601(qh.WONo, Ppart3).FirstOrDefault();
+                                        if (rds3 != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q47", rds3.DayN);
+                                            InsertToExcel(ref worksheet, "R47", rds3.NightN);
+                                            InsertToExcel(ref worksheet, "S47", rds3.Lot);
+                                        }
+
+                                    }
+                                    else
+                                    {
+                                        Ppart1 = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 21).Trim();
+                                        Ppart2 = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 22).Trim();
+                                        Ppart3 = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 23).Trim();
+
+                                        InsertToExcel(ref worksheet, "L46", Ppart1);
+                                        InsertToExcel(ref worksheet, "L47", Ppart2);
+                                        InsertToExcel(ref worksheet, "L48", Ppart3);
+
+                                        Ppart1 = "";
+                                        Ppart2 = "";
+                                        Ppart3 = "";
+                                        Ppart1 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 21).Trim();
+                                        Ppart2 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 22).Trim();
+                                        Ppart3 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 23).Trim();
+
+                                        InsertToExcel(ref worksheet, "G46", Ppart1);
+                                        InsertToExcel(ref worksheet, "G47", Ppart2);
+                                        InsertToExcel(ref worksheet, "G48", Ppart3);
+
+                                        var rds1 = db.sp_46_QCGetValue2601(qh.WONo, Ppart1).FirstOrDefault();
+                                        if (rds1 != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q46", rds1.DayN);
+                                            InsertToExcel(ref worksheet, "R46", rds1.NightN);
+                                            InsertToExcel(ref worksheet, "S46", rds1.Lot);
+                                        }
+
+                                        var rds2 = db.sp_46_QCGetValue2601(qh.WONo, Ppart2).FirstOrDefault();
+                                        if (rds2 != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q47", rds2.DayN);
+                                            InsertToExcel(ref worksheet, "R47", rds2.NightN);
+                                            InsertToExcel(ref worksheet, "S47", rds2.Lot);
+                                        }
+
+                                        var rds3 = db.sp_46_QCGetValue2601(qh.WONo, Ppart3).FirstOrDefault();
+                                        if (rds3 != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q48", rds3.DayN);
+                                            InsertToExcel(ref worksheet, "R48", rds3.NightN);
+                                            InsertToExcel(ref worksheet, "S48", rds3.Lot);
+                                        }
+                                    }
+
+
+                                    /////Step 2
+                                    ////  int crow2 = 22;
+                                    cRow = 22;
+                                    int CK = 0;
+                                    int N23 = 0;
+                                    int D23 = 0;
+                                    for (int II = 25; II <= 74; II++)
+                                    {
+
+                                        cRow += 1; //Row=23 : 25
+                                        // crow2 += 1;
+                                        InsertToExcel(ref worksheet, "AJ" + cRow.ToString(), cRow.ToString());
+
+                                        if (TypeReport.Equals("STD.PPC"))
+                                        {
+                                            if(II==38)
+                                            {
+                                                cRow = 36;
+                                            }
+                                            if(II==39)
+                                            {
+                                                cRow = 38;
+                                            }
+                                            if(II==40)
+                                            {
+                                                cRow = 40;
+                                            }
+                                            else if (II == 42)
+                                            {
+                                                II = 45;
+                                                cRow = 47;
+                                            }
+
+                                            Ppart = "";
+                                            Ppart = db.get_QC_SetDataMasterP01x2(qh.FormISO, qh.PartNo, II);
+                                            if (Ppart.Contains("CKC-"))
+                                            {
+                                                InsertToExcel(ref worksheet, "AF1", Ppart);
+                                                Ppart = "";
+                                            }
+                                            if (!Ppart.ToLower().Equals("xnonex"))
+                                            {
+                                                if (("AE" + cRow.ToString()).Equals("AE40") || ("AE" + cRow.ToString()).Equals("AE33") || ("AE" + cRow.ToString()).Equals("AE34"))
+                                                {
+
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref worksheet, "AE" + cRow.ToString(), Ppart);
+                                                }
+                                            }
+
+                                        }
+                                        else if (TypeReport.Equals("SPG"))
+                                        {
+                                            if(II==43)
+                                            {
+                                                cRow = 43;
+                                            }
+
+                                            Ppart = "";
+                                            Ppart = db.get_QC_SetDataMasterP01x2(qh.FormISO, qh.PartNo, II);
+                                            if(Ppart.Contains("CKC-"))
+                                            {
+                                                InsertToExcel(ref worksheet, "AF1", Ppart);
+                                                Ppart = "";
+                                            }
+                                            if (!Ppart.ToLower().Equals("xnonex"))
+                                            {
+                                                if (("AE" + cRow.ToString()).Equals("AE40") || ("AE" + cRow.ToString()).Equals("AE33") || ("AE" + cRow.ToString()).Equals("AE34"))
+                                                {
+
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref worksheet, "AE" + cRow.ToString(), Ppart);
+                                                }
+                                            }
+
+                                        }
+                                        else
+                                        {
+
+                                           if (II == 44)
+                                                cRow = 44;
+                                            Ppart = "";
+                                            Ppart = db.get_QC_SetDataMasterP01x2(qh.FormISO, qh.PartNo, II);
+                                            if (Ppart.Contains("CKC-"))
+                                            {
+                                                InsertToExcel(ref worksheet, "AF1", Ppart);
+                                                Ppart = "";
+                                            }
+                                            if (!Ppart.ToLower().Equals("xnonex"))
+                                            {
+
+                                                if (("AE" + cRow.ToString()).Equals("AE46") || ("AE" + cRow.ToString()).Equals("AE33") || ("AE" + cRow.ToString()).Equals("AE34"))
+                                                {
+
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref worksheet, "AE" + cRow.ToString(), Ppart);
+                                                }
+
+                                            }
+
+
+                                        }
+
+                                        ////Line 1 //
+                                        CK = Convert.ToInt32(db.get_QC_DATAPoint_AG_2D(qh.WONo, qh.PartNo, qh.FormISO, II));
+                                        if (CK == 1)
+                                        {
+                                            InsertToExcel(ref worksheet, "AG" + cRow.ToString(), "P");
+                                            D23 += 1;
+                                        }
+                                        else if (CK == 2)
+                                        {
+                                            InsertToExcel(ref worksheet, "AH" + cRow.ToString(), "P");
+                                            N23 += 1;
+                                        }
+                                        else if (CK == 3)
+                                        {
+                                            InsertToExcel(ref worksheet, "AG" + cRow.ToString(), "P");
+                                            InsertToExcel(ref worksheet, "AH" + cRow.ToString(), "P");
+                                        }
+                                        //
+
+                                    }
+
+                                }
+
+
+                            }
+                            catch { }
+                            //   MessageBox.Show(TypeReport2);
+                            string LLOT = lotNo;
+                            if (TypeReport2.Equals("STD.PPC")) 
+                            {
+                                LLOT = db.get_QC_DATAPoint_AG(WO, 40);
+                                if (LLOT == "") { LLOT = lotNo; }
+                                InsertToExcel(ref worksheet, "AE40", "LOT ( " + LLOT + " )");
+                                InsertToExcel(ref worksheet, "AE47", db.get_QC_DATAPoint_AG(WO, 45));
+                                InsertToExcel(ref worksheet, "AE48", db.get_QC_DATAPoint_AG(WO, 46));
+                                InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(WO, 35));
+                                InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(WO, 36));
+                                //InsertToExcel(ref worksheet, "AE73", "");
+                            }
+                            if (TypeReport2.Equals("SPG"))
+                            {
+                                LLOT = db.get_QC_DATAPoint_AG(WO, 45);
+                                if (LLOT == "") { LLOT = lotNo; }
+                                InsertToExcel(ref worksheet, "AE45", "LOT ( " + LLOT + " )");
+                                InsertToExcel(ref worksheet, "AE46", db.get_QC_DATAPoint_AG(WO, 46));
+                                InsertToExcel(ref worksheet, "AE47", db.get_QC_DATAPoint_AG(WO, 47));
+                                InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(WO, 35));
+                                InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(WO, 36));
+                               // InsertToExcel(ref worksheet, "AE73", "");
+                            }
+                            if (TypeReport2.Equals("STD.BASE"))
+                            {
+                                LLOT = db.get_QC_DATAPoint_AG(WO, 46);
+                                if (LLOT == "") { LLOT = lotNo; }
+                                InsertToExcel(ref worksheet, "AE46", "LOT ( " + LLOT + " )");
+                                InsertToExcel(ref worksheet, "AE47", db.get_QC_DATAPoint_AG(WO, 47));
+                                InsertToExcel(ref worksheet, "AE48", db.get_QC_DATAPoint_AG(WO, 48));
+                                InsertToExcel(ref worksheet, "AE33", db.get_QC_DATAPoint_AG(WO, 35));
+                                InsertToExcel(ref worksheet, "AE34", db.get_QC_DATAPoint_AG(WO, 36));
+                                //InsertToExcel(ref worksheet, "AE73", "");
+                            }
+                        }
+
+                        ////////////////////////////////////////
+                    }
+                    excelBook.SaveAs(tempfile);
+                    excelBook.Close(false);
+                    excelApp.Quit();
+                    releaseObject(worksheet);
+                    releaseObject(excelBook);
+                    releaseObject(excelApp);
+                    Marshal.FinalReleaseComObject(worksheet);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(excelBook);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(excelApp);
+                    GC.GetTotalMemory(false);
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
+                    GC.GetTotalMemory(true);
+                    System.Diagnostics.Process.Start(tempfile);
+
+                }
+                catch { }
+            }
+            catch { }
+        }
+        public static void PrintFMPD002Oldx(string WO, string PartNo, string QCNo1, string FromIS)
         {
             try
             {                
@@ -12376,10 +13937,33 @@ namespace StockControl
                                 FileName = "FM-PD-095OPE.xlsx";
                             }
                         }
+                        if (!OPE.Equals("OPE"))
+                        {
+                            if (TempReport.Equals("DATT"))
+                            {
+                                FileName = "FM-PD-095-DATT.xlsx";
+                            }
+                            else if (TempReport.Equals("NISSAN"))
+                            {
+                                FileName = "FM-PD-095-NISSAN.xlsx";
+                            }
+                            else if (TempReport.Equals("MMTH"))
+                            {
+                                FileName = "FM-PD-095-MMTH.xlsx";
+                                if (SkipNew == "true")
+                                {
+                                    PrintFMPD095_MH(WO, PartNo, QCNo1, FromIS, 1);
+                                    return;
+                                }
+                            }
+
+
+                        }
+
                         DateTime dt1 = new DateTime();
                         dt1 = Convert.ToDateTime(whp.Createdate);
                         dt1 = checkPDScanRC(WO, dt1);
-                        if(dt1 >= Convert.ToDateTime("2026-05-05"))
+                        if(dt1 >= Convert.ToDateTime("2026-05-05") && FileName== "FM-PD-095-MMTH.xlsx")
                         {
                             PrintFMPD095_MH(WO, PartNo, QCNo1, FromIS,2);
                             return;
@@ -12393,28 +13977,8 @@ namespace StockControl
                         }
 
                     }
-                    if (OPE.Equals(""))
-                    {
-                        if (TempReport.Equals("DATT"))
-                        {
-                            FileName = "FM-PD-095-DATT.xlsx";
-                        }
-                        else if (TempReport.Equals("NISSAN"))
-                        {
-                            FileName = "FM-PD-095-NISSAN.xlsx";
-                        }
-                        else if (TempReport.Equals("MMTH"))
-                        {
-                            FileName = "FM-PD-095-MMTH.xlsx";
-                            if (SkipNew == "true")
-                            {
-                                PrintFMPD095_MH(WO, PartNo, QCNo1, FromIS,1);
-                                return;
-                            }
-                        }
 
-                        
-                    }
+
 
                     string tempfile = tempPath + FileName;
                     DATA = DATA + @"QC\" + FileName;
@@ -13756,7 +15320,7 @@ namespace StockControl
                                             }
 
                                             InsertToExcel(ref worksheet, "AE" + cRow.ToString(), Ppart);
-                                            if (!OPE.Equals(""))
+                                            //if (!OPE.Equals(""))
                                                 InsertToExcel(ref worksheet, "AA" + cRow.ToString(), Pparg2);
                                         }
 
@@ -15091,7 +16655,7 @@ namespace StockControl
                             DateTime dt1 = new DateTime();
                             dt1 = Convert.ToDateTime(pd1.Createdate);
                             dt1 = checkPDScanRC(WO, dt1);
-                            if (dt1 >= Convert.ToDateTime("2025-03-02"))
+                            if (dt1 >= Convert.ToDateTime("2025-02-03"))
                             {
 
                                 PrintPD110_02Mar_2025(WO, PartNo, QCNo1,FromIS);
@@ -15494,7 +17058,7 @@ namespace StockControl
                     string DATA = AppDomain.CurrentDomain.BaseDirectory;
                     string tempPath = System.IO.Path.GetTempPath();
                     string HINO = "";
-                    string FileName = "FM-PD-110.02Mar2025.xlsx";
+                    string FileName = "FM-PD-110.03Feb2025.xlsx";
                     FromIS = "FM-PD-110";
 
                     //หาวันที่ทำ Revision//
@@ -23676,6 +25240,26 @@ namespace StockControl
                 Excel.Worksheet worksheet2 = (Excel.Worksheet)sheets.get_Item(2);
                 Excel.Worksheet worksheet3 = (Excel.Worksheet)sheets.get_Item(3);
                 Excel.Worksheet worksheet4 = (Excel.Worksheet)sheets.get_Item(4);
+                bool createPage5 = sheets.Count < 5;
+                if (createPage5)
+                {
+                    worksheet4.Copy(Type.Missing, worksheet4);
+                }
+                Excel.Worksheet worksheet5 = (Excel.Worksheet)sheets.get_Item(5);
+                if (createPage5)
+                {
+                    worksheet5.Name = "PAGE5";
+                }
+                bool createPage6 = sheets.Count < 6;
+                if (createPage6)
+                {
+                    worksheet5.Copy(Type.Missing, worksheet5);
+                }
+                Excel.Worksheet worksheet6 = (Excel.Worksheet)sheets.get_Item(6);
+                if (createPage6)
+                {
+                    worksheet6.Name = "PAGE6";
+                }
                 // progressBar1.Maximum = 51;
                 // progressBar1.Minimum = 1;
                 int row1 = 6;
@@ -23696,6 +25280,8 @@ namespace StockControl
                 bool PAGE2 = false;
                 bool PAGE3 = false;
                 bool PAGE4 = false;
+                bool PAGE5 = false;
+                bool PAGE6 = false;
                 //  bool chek24 = true;
 
                 string DN = "";
@@ -23727,6 +25313,16 @@ namespace StockControl
                         if (PTAGList.Count > 120)
                         {
                             PAGE4 = true;
+                        }
+
+                        if (PTAGList.Count > 160)
+                        {
+                            PAGE5 = true;
+                        }
+
+                        if (PTAGList.Count > 200)
+                        {
+                            PAGE6 = true;
                         }
 
                         DN = DValue.DayNight;
@@ -23762,6 +25358,22 @@ namespace StockControl
                             InsertToExcel(ref worksheet4, "Y4", DValue.NAME);
                             InsertToExcel(ref worksheet4, "W5", DValue.PORDER);
                             InsertToExcel(ref worksheet4, "AE5", DValue.LotNo);
+                        }
+                        if (PAGE5)
+                        {
+                            InsertToExcel(ref worksheet5, "A4", HeaderText);
+                            InsertToExcel(ref worksheet5, "Y3", DValue.CODE);
+                            InsertToExcel(ref worksheet5, "Y4", DValue.NAME);
+                            InsertToExcel(ref worksheet5, "W5", DValue.PORDER);
+                            InsertToExcel(ref worksheet5, "AE5", DValue.LotNo);
+                        }
+                        if (PAGE6)
+                        {
+                            InsertToExcel(ref worksheet6, "A4", HeaderText);
+                            InsertToExcel(ref worksheet6, "Y3", DValue.CODE);
+                            InsertToExcel(ref worksheet6, "Y4", DValue.NAME);
+                            InsertToExcel(ref worksheet6, "W5", DValue.PORDER);
+                            InsertToExcel(ref worksheet6, "AE5", DValue.LotNo);
                         }
 
 
@@ -23958,6 +25570,72 @@ namespace StockControl
                                     //    InsertToExcel(ref worksheet4, "B19", "");
                                     //}
                                 }
+                                if (PAGE5)
+                                {
+                                    InsertToExcel(ref worksheet5, "AO4", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet5, "AT5", cCheckBy1);
+                                    InsertToExcel(ref worksheet5, "AW5", cCheckBy3);
+                                    //Step ตรวจสอบ//                                   
+                                    //End Step//
+                                    E5 = Convert.ToDateTime(qh.CreateDate).ToString("dd") + " วัน " + Convert.ToDateTime(qh.CreateDate).ToString("MM") + " เดือน  " + Convert.ToDateTime(qh.CreateDate).ToString("yyyy") + " ปี";
+                                    InsertToExcel(ref worksheet5, "K5", E5);
+                                    InsertToExcel(ref worksheet5, "J4", qh.OrderQty); //Prod. Qty
+                                    InsertToExcel(ref worksheet5, "K4", db.get_QCSumQtyNG_RE(qh.QCNo, 1)); // NG
+                                    InsertToExcel(ref worksheet5, "M4", db.get_QCSumQtyNG_RE(qh.QCNo, 2)); //Rework
+                                    RowS = 6;
+                                    foreach (var rd in GroupPartList)
+                                    {
+                                        RowS += 1;
+                                        InsertToExcel(ref worksheet5, "A" + (RowS).ToString(), rd.Seq);
+                                        InsertToExcel(ref worksheet5, "B" + (RowS).ToString(), rd.SetData);
+                                        if (rd.TopPic.ToUpper().Contains("LOT NO"))
+                                        {
+                                           // InsertToExcel(ref worksheet5, "B" + (RowS).ToString(), LotMark);
+                                        }
+                                    }
+                                    //LotMark = "LOT ต้องถูกต้อง, มีความชัดเจนสามารถอ่านได้ ( " + DValue.LotNo + " )";
+                                    //InsertToExcel(ref worksheet5, "B14", LotMark);
+                                    //if (!TypeReport.Equals("HINO"))
+                                    //{
+                                    //    InsertToExcel(ref worksheet5, "A18", "");
+                                    //    InsertToExcel(ref worksheet5, "A19", "");
+                                    //    InsertToExcel(ref worksheet5, "B18", "");
+                                    //    InsertToExcel(ref worksheet5, "B19", "");
+                                    //}
+                                }
+                                if (PAGE6)
+                                {
+                                    InsertToExcel(ref worksheet6, "AO4", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet6, "AT5", cCheckBy1);
+                                    InsertToExcel(ref worksheet6, "AW5", cCheckBy3);
+                                    //Step ตรวจสอบ//                                   
+                                    //End Step//
+                                    E5 = Convert.ToDateTime(qh.CreateDate).ToString("dd") + " วัน " + Convert.ToDateTime(qh.CreateDate).ToString("MM") + " เดือน  " + Convert.ToDateTime(qh.CreateDate).ToString("yyyy") + " ปี";
+                                    InsertToExcel(ref worksheet6, "K5", E5);
+                                    InsertToExcel(ref worksheet6, "J4", qh.OrderQty); //Prod. Qty
+                                    InsertToExcel(ref worksheet6, "K4", db.get_QCSumQtyNG_RE(qh.QCNo, 1)); // NG
+                                    InsertToExcel(ref worksheet6, "M4", db.get_QCSumQtyNG_RE(qh.QCNo, 2)); //Rework
+                                    RowS = 6;
+                                    foreach (var rd in GroupPartList)
+                                    {
+                                        RowS += 1;
+                                        InsertToExcel(ref worksheet6, "A" + (RowS).ToString(), rd.Seq);
+                                        InsertToExcel(ref worksheet6, "B" + (RowS).ToString(), rd.SetData);
+                                        if (rd.TopPic.ToUpper().Contains("LOT NO"))
+                                        {
+                                           // InsertToExcel(ref worksheet6, "B" + (RowS).ToString(), LotMark);
+                                        }
+                                    }
+                                    //LotMark = "LOT ต้องถูกต้อง, มีความชัดเจนสามารถอ่านได้ ( " + DValue.LotNo + " )";
+                                    //InsertToExcel(ref worksheet6, "B14", LotMark);
+                                    //if (!TypeReport.Equals("HINO"))
+                                    //{
+                                    //    InsertToExcel(ref worksheet6, "A18", "");
+                                    //    InsertToExcel(ref worksheet6, "A19", "");
+                                    //    InsertToExcel(ref worksheet6, "B18", "");
+                                    //    InsertToExcel(ref worksheet6, "B19", "");
+                                    //}
+                                }
                             }
 
                         }
@@ -23970,6 +25648,8 @@ namespace StockControl
                     int CountB = 0;
                     int CountC = 0;
                     int CountD = 0;
+                    int CountE = 0;
+                    int CountF = 0;
                     int TAG2 = 0;
                     int CA = 0;
                     int TG2 = 0;
@@ -23999,6 +25679,14 @@ namespace StockControl
                             if (countA > 120)
                             {
                                 CountD += 1;
+                            }
+                            if (countA > 160)
+                            {
+                                CountE += 1;
+                            }
+                            if (countA > 200)
+                            {
+                                CountF += 1;
                             }
                             TG = 0;
 
@@ -24067,6 +25755,14 @@ namespace StockControl
                                         {
                                             InsertToExcel(ref worksheet4, Getcolumn(CountD + SetCol) + row1.ToString(), PV);
                                         }
+                                        if (countA > 160 && countA <= 200)
+                                        {
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + row1.ToString(), PV);
+                                        }
+                                        if (countA > 200 && countA <= 240)
+                                        {
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + row1.ToString(), PV);
+                                        }
                                     }
                                     catch { }
                                     //catch (Exception ex) { MessageBox.Show("Mid " + ex.Message); }
@@ -24102,6 +25798,22 @@ namespace StockControl
                                     {
                                         InsertToExcel(ref worksheet4, Getcolumn(CountD + SetCol) + "24", (TG - TG2));
                                         InsertToExcel(ref worksheet4, Getcolumn(CountD + SetCol) + "25", TG2);
+                                    }
+                                }
+                                else if (countA > 160 && countA <= 200)
+                                {
+                                    if (PAGE5)
+                                    {
+                                        InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "24", (TG - TG2));
+                                        InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "25", TG2);
+                                    }
+                                }
+                                else if (countA > 200 && countA <= 240)
+                                {
+                                    if (PAGE6)
+                                    {
+                                        InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "24", (TG - TG2));
+                                        InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "25", TG2);
                                     }
                                 }
 
@@ -24370,6 +26082,132 @@ namespace StockControl
                                     }
                                 }
                             }
+                            else if (countA > 160 && countA <= 200)
+                            {
+                                if (PAGE5)
+                                {
+                                    Excel.Worksheet previousSheet1 = CountE > 1 ? worksheet5 : worksheet4;
+                                    Excel.Worksheet previousSheet2 = CountE > 2 ? worksheet5 : worksheet4;
+                                    int previousColumn1 = CountE > 1 ? CountE - 1 : CountE + 39;
+                                    int previousColumn2 = CountE > 2 ? CountE - 2 : CountE + 38;
+                                    //NG Qty//                                    
+                                   // InsertToExcel(ref worksheet5, "BC20", qcp.ProblemName);
+
+                                    if (qcp.NGQty > 0)
+                                    {
+                                        if (NGA < (qcp.NGQty + TNG1))
+                                        {
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "23", "O");
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "24", 0);
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "25", NGA);
+                                            RM = (Convert.ToInt32(qcp.NGQty) + TNG1) - NGA;
+                                            if (RM > 0)
+                                            {
+                                                if (NGB < (RM + TNG2))
+                                                {
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "23", "O");
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "24", 0);
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "25", NGB);
+                                                    RM = (RM + TNG2) - NGB;
+                                                    if (RM > 0)
+                                                    {
+                                                        if (NGC < (RM + TNG3))
+                                                        {
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "23", "O");
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "24", 0);
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "25", NGC);
+                                                        }
+                                                        else
+                                                        {
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "23", "O");
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "24", NGC - (RM + TNG3));
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "25", RM + TNG3);
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "23", "O");
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "24", NGB - (RM + TNG2));
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "25", (RM + TNG2));
+                                                }
+                                            }
+
+
+                                        }
+                                        else
+                                        {
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "23", "O");
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "24", NGA - (qcp.NGQty + TNG1));
+                                            InsertToExcel(ref worksheet5, Getcolumn(CountE + SetCol) + "25", (qcp.NGQty + TNG1));
+                                        }
+
+                                    }
+                                }
+                            }
+                            else if (countA > 200 && countA <= 240)
+                            {
+                                if (PAGE6)
+                                {
+                                    Excel.Worksheet previousSheet1 = CountF > 1 ? worksheet6 : worksheet5;
+                                    Excel.Worksheet previousSheet2 = CountF > 2 ? worksheet6 : worksheet5;
+                                    int previousColumn1 = CountF > 1 ? CountF - 1 : CountF + 39;
+                                    int previousColumn2 = CountF > 2 ? CountF - 2 : CountF + 38;
+                                    //NG Qty//                                    
+                                   // InsertToExcel(ref worksheet6, "BC20", qcp.ProblemName);
+
+                                    if (qcp.NGQty > 0)
+                                    {
+                                        if (NGA < (qcp.NGQty + TNG1))
+                                        {
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "23", "O");
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "24", 0);
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "25", NGA);
+                                            RM = (Convert.ToInt32(qcp.NGQty) + TNG1) - NGA;
+                                            if (RM > 0)
+                                            {
+                                                if (NGB < (RM + TNG2))
+                                                {
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "23", "O");
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "24", 0);
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "25", NGB);
+                                                    RM = (RM + TNG2) - NGB;
+                                                    if (RM > 0)
+                                                    {
+                                                        if (NGC < (RM + TNG3))
+                                                        {
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "23", "O");
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "24", 0);
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "25", NGC);
+                                                        }
+                                                        else
+                                                        {
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "23", "O");
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "24", NGC - (RM + TNG3));
+                                                            InsertToExcel(ref previousSheet2, Getcolumn(previousColumn2 + SetCol) + "25", RM + TNG3);
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "23", "O");
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "24", NGB - (RM + TNG2));
+                                                    InsertToExcel(ref previousSheet1, Getcolumn(previousColumn1 + SetCol) + "25", (RM + TNG2));
+                                                }
+                                            }
+
+
+                                        }
+                                        else
+                                        {
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "23", "O");
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "24", NGA - (qcp.NGQty + TNG1));
+                                            InsertToExcel(ref worksheet6, Getcolumn(CountF + SetCol) + "25", (qcp.NGQty + TNG1));
+                                        }
+
+                                    }
+                                }
+                            }
                         }
 
                         ////// PC Check ///
@@ -24386,6 +26224,8 @@ namespace StockControl
                 releaseObject(worksheet2);
                 releaseObject(worksheet3);
                 releaseObject(worksheet4);
+                releaseObject(worksheet5);
+                releaseObject(worksheet6);
                 releaseObject(excelBook);
                 releaseObject(excelApp);
 
@@ -24396,6 +26236,8 @@ namespace StockControl
                 System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet2);
                 System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet3);
                 System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet4);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet5);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet6);
                 System.Runtime.InteropServices.Marshal.ReleaseComObject(excelBook);
                 System.Runtime.InteropServices.Marshal.ReleaseComObject(excelApp);
 
@@ -24422,7 +26264,9 @@ namespace StockControl
                     string TypeName = "";
                     DateTime dt1 = new DateTime();
                     DateTime dt2 = new DateTime();
+                    DateTime dt3 = new DateTime();
                     dt2 = Convert.ToDateTime("2024-06-11");
+                    dt3 = Convert.ToDateTime("2026-08-14 00:00:00.000");
                     dt1 = Convert.ToDateTime("2024-06-11 00:00:00.000");
                     DateTime Date2 = Convert.ToDateTime("2024-06-11 00:00:00.001");
                     using (DataClasses1DataContext db = new DataClasses1DataContext())
@@ -24442,7 +26286,12 @@ namespace StockControl
                     //v2 PrintFMPD01311Jun24
                     // MessageBox.Show(dt1.ToString()+"::"+Date2.ToString());
                     dt1 = checkPDScanRC(WO,dt1);
-                    if(dt1 >= Date2)
+                    if(dt1>= dt3)
+                    {
+                        PrintFMPD013v08Aug26(WO, PartNo, QCNo1, FromIS);
+                        return;
+                    }
+                    else if (dt1 >= Date2)
                     {
                         PrintFMPD013v11Jun24(WO,PartNo,QCNo1,FromIS);
                         return;
@@ -24967,11 +26816,26 @@ namespace StockControl
                                     {
                                         InsertToExcel(ref worksheet, "F72", db.get_QC_DATAPoint_AG(qh.WONo, 89));
                                         //Main Line
-                                        InsertToExcel(ref worksheet, "E25", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "D"));
-                                        InsertToExcel(ref worksheet, "F25", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "N"));
+                                        string PA1D = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "D");
+                                        string PA1N = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "N");
 
-                                        InsertToExcel(ref worksheet, "E38", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "D"));
-                                        InsertToExcel(ref worksheet, "F38", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "N"));
+                                        string PA2D = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "D");
+                                        string PA2N = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "N");
+
+                                        if (PA1N == "")
+                                            PA1N = db.get_QC_UserNameScan(qh.QCNo, "SB6-1-A5", "N");
+                                        if (PA1D == "")
+                                            PA1D = db.get_QC_UserNameScan(qh.QCNo, "SB6-1-A5", "D");
+                                        if (PA2N == "")
+                                            PA2N = db.get_QC_UserNameScan(qh.QCNo, "A10-A4", "N");
+                                        if (PA2D == "")
+                                            PA2D = db.get_QC_UserNameScan(qh.QCNo, "A10-A4", "D");
+
+                                        InsertToExcel(ref worksheet, "E25", PA1D);
+                                        InsertToExcel(ref worksheet, "F25", PA1N);
+
+                                        InsertToExcel(ref worksheet, "E38", PA2D);
+                                        InsertToExcel(ref worksheet, "F38", PA2N);
 
                                         InsertToExcel(ref worksheet, "E50", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
                                         InsertToExcel(ref worksheet, "F50", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
@@ -24981,13 +26845,28 @@ namespace StockControl
                                     }
                                     else
                                     {
+                                        string PA1D = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "D");
+                                        string PA1N = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "N");
+
+                                        string PA2D = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "D");
+                                        string PA2N = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "N");
+
+                                        if (PA1N == "")
+                                            PA1N = db.get_QC_UserNameScan(qh.QCNo, "SB6-1-A5", "N");
+                                        if (PA1D == "")
+                                            PA1D = db.get_QC_UserNameScan(qh.QCNo, "SB6-1-A5", "D");
+                                        if (PA2N == "")
+                                            PA2N = db.get_QC_UserNameScan(qh.QCNo, "A10-A4", "N");
+                                        if (PA2D == "")
+                                            PA2D = db.get_QC_UserNameScan(qh.QCNo, "A10-A4", "D");
+
                                         InsertToExcel(ref worksheet, "E77", db.get_QC_DATAPoint_AG(qh.WONo, 89));
                                         //Main Line
-                                        InsertToExcel(ref worksheet, "E25", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "D"));
-                                        InsertToExcel(ref worksheet, "F25", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "N"));
+                                        InsertToExcel(ref worksheet, "E25", PA1D);
+                                        InsertToExcel(ref worksheet, "F25", PA1N);
 
-                                        InsertToExcel(ref worksheet, "E42", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "D"));
-                                        InsertToExcel(ref worksheet, "F42", db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "N"));
+                                        InsertToExcel(ref worksheet, "E42", PA2D);
+                                        InsertToExcel(ref worksheet, "F42", PA2N);
 
                                         InsertToExcel(ref worksheet, "E54", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
                                         InsertToExcel(ref worksheet, "F54", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
@@ -25180,6 +27059,450 @@ namespace StockControl
                                                 InsertToExcel(ref worksheet, "AH" + cRow.ToString(), db.get_QC_DATAPoint_AG2x(qh.WONo, II, "N"));
                                             }
 
+                                        }
+
+
+                                    }
+
+                                }
+
+                            }
+                            catch { }
+                        }
+                        ////////////////////////////////////////
+                    }
+                    excelBook.SaveAs(tempfile);
+                    excelBook.Close(false);
+                    excelApp.Quit();
+                    releaseObject(worksheet);
+                    releaseObject(excelBook);
+                    releaseObject(excelApp);
+                    Marshal.FinalReleaseComObject(worksheet);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(worksheet);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(excelBook);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(excelApp);
+                    GC.GetTotalMemory(false);
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
+                    GC.GetTotalMemory(true);
+                    System.Diagnostics.Process.Start(tempfile);
+
+                }
+                catch { }
+            }
+            catch { }
+        }
+        public static void PrintFMPD013v08Aug26(string WO, string PartNo, string QCNo1, string FromIS)
+        {
+            try
+            {
+                try
+                {
+                    string DATA = AppDomain.CurrentDomain.BaseDirectory;
+                    string tempPath = System.IO.Path.GetTempPath();
+                    string HINO = "";
+                    string FileName = "FM-PD-013DU.08Aug26.xlsx";
+                    string TypeName = "";
+                    using (DataClasses1DataContext db = new DataClasses1DataContext())
+                    {
+                        TypeName = db.getItemNoNamePlate(PartNo);
+                    }
+                    if (TypeName.ToUpper().Contains("DR-"))
+                    {
+                        FileName = "FM-PD-013DR.08Aug26.XLSX";
+                    }
+
+                    //if(FromIS.Equals("FM-PD-014"))
+                    //{
+                    //    FileName = "FM-PD-014.xlsx";
+                    //}
+
+
+                    string tempfile = tempPath + FileName;
+                    DATA = DATA + @"QC\" + FileName;
+                    if (File.Exists(tempfile))
+                    {
+                        try
+                        {
+                            File.Delete(tempfile);
+                        }
+                        catch { }
+                    }
+
+                    Excel.Application excelApp = new Excel.Application();
+                    Excel.Workbook excelBook = excelApp.Workbooks.Open(
+                      DATA, 0, true, 5,
+                      "", "", true, Excel.XlPlatform.xlWindows, "\t", false, false,
+                      0, true);
+                    Excel.Sheets sheets = excelBook.Worksheets;
+                    Excel.Worksheet worksheet = (Excel.Worksheet)sheets.get_Item(1);
+
+                    // progressBar1.Maximum = 51;
+                    // progressBar1.Minimum = 1;
+                    //int row1 = 22;
+                    //int row2 = 22;
+                    //int Seq = 0;
+                    //int seq2 = 22;
+                    //int CountRow = 0;
+                    string cIssueBy1 = "";
+                    string cIssueBy2 = "";
+                    string cIssueBy3 = "";
+                    string cIssueBy4 = "";
+
+                    string cCheckBy1 = "";
+                    string cCheckBy2 = "";
+                    string cCheckBy3 = "";
+
+                    string cCheckByF1 = "";
+                    string cCheckByF2 = "";
+                    string cCheckByF3 = "";
+
+                    string PV = "P";
+                    string QHNo = QCNo1;
+                    string FormISO = FromIS;
+                    string DN = "";
+                    string SymBo = "～";
+                    string LotNo = "";
+                    string N17 = "";
+                    string B18 = "";
+                    LoadToTempVersion(QCNo1);
+                    using (DataClasses1DataContext db = new DataClasses1DataContext())
+                    {
+                        //string Value1 = "";
+                        //string Value2 = "";
+                        //string LotNo = "";
+
+                        ///////////////SETValue/////////////////
+                        var DValue = db.sp_46_QCSelectWO_01(WO).FirstOrDefault();
+                        if (DValue != null)
+                        {
+                            DN = DValue.DayNight;
+
+                            InsertToExcel(ref worksheet, "I5", GetDWG(PartNo, 1));
+                            InsertToExcel(ref worksheet, "AF1", GetDWG(PartNo, 2));
+
+                            InsertToExcel(ref worksheet, "P3", DValue.CODE.ToString());
+                            InsertToExcel(ref worksheet, "P5", DValue.NAME.ToString());
+                            //InsertToExcel(ref worksheet, "D3", "TW02-SC_PB");
+                            InsertToExcel(ref worksheet, "D5", DValue.PORDER.ToString());
+                            InsertToExcel(ref worksheet, "D7", DValue.DeliveryDate);
+                            InsertToExcel(ref worksheet, "D9", DValue.LotNo.ToString());
+                            InsertToExcel(ref worksheet, "D11", DValue.OrderQty.ToString());
+                            var gTime = db.sp_46_QCGetValue2601_Time(WO).ToList();
+                            if (gTime.Count > 0)
+                            {
+                                var g = gTime.FirstOrDefault();
+                                DateTime Chtime = Convert.ToDateTime(g.BomTime);
+                                DateTime Chtime2 = Convert.ToDateTime(g.PrintTime);
+
+                                if (g.BomTime2 != "")
+                                    Chtime = Convert.ToDateTime(g.BomTime2);
+                                if (g.BomTime == g.PrintTime)
+                                {
+                                    Chtime2 = Convert.ToDateTime(g.PrintTime).AddMinutes(30);
+                                }
+                                InsertToExcel(ref worksheet, "AB9", Math.Abs(Convert.ToDecimal((Chtime - Chtime2).TotalMinutes)).ToString("####") + " นาที");
+                                if (!g.StartTime.Equals(""))
+                                {
+                                    InsertToExcel(ref worksheet, "N7", Convert.ToDateTime(Chtime2).ToString("HH:mm"));
+                                    InsertToExcel(ref worksheet, "AA7", Convert.ToDateTime(g.EndTime).ToString("HH:mm"));
+                                    InsertToExcel(ref worksheet, "O9", "'" + Convert.ToDateTime(Chtime).ToString("HH:mm") + " " + SymBo + " " + Convert.ToDateTime(Chtime2).ToString("HH:mm"));
+                                }
+                            }
+                            try
+                            {
+                                tb_QCHD qh = db.tb_QCHDs.Where(w => w.QCNo.Equals(QCNo1)).FirstOrDefault();
+                                if (qh != null)
+                                {
+                                    //////////Find UserName////////////
+                                    LotNo = qh.LotNo;
+                                    var uc = db.tb_QCCheckUsers.Where(u => u.QCNo.Equals(QCNo1)).ToList();
+                                    int r1 = 0;
+                                    int r2 = 0;
+                                    int r3 = 0;
+                                    int rr1 = 0;
+                                    int rr2 = 0;
+                                    int rr3 = 0;
+                                    foreach (var rd in uc)
+                                    {
+                                        DN = rd.DayN;// dbShowData.CheckDayN(Convert.ToDateTime(rd.ScanDate));
+                                        if (DN.Equals("D"))
+                                        {
+                                            if (rd.UDesc.Equals("ผู้จัดทำเอกสาร"))
+                                                cIssueBy1 = rd.UserName;
+                                            if (rd.UDesc.Equals("ผู้ตรวจสอบก่อนผลิต"))
+                                                cIssueBy2 = rd.UserName;
+                                        }
+                                        else //N
+                                        {
+                                            if (rd.UDesc.Equals("ผู้จัดทำเอกสาร"))
+                                                cIssueBy3 = rd.UserName;
+                                            if (rd.UDesc.Equals("ผู้ตรวจสอบก่อนผลิต"))
+                                                cIssueBy4 = rd.UserName;
+                                        }
+                                    }
+
+                                    InsertToExcel(ref worksheet, "AE10", db.QC_GetUserName(qh.ApproveBy));
+                                    InsertToExcel(ref worksheet, "AE5", "1. " + cIssueBy1);
+                                    InsertToExcel(ref worksheet, "AE7", "2. " + cIssueBy2);
+                                    InsertToExcel(ref worksheet, "AF5", "1. " + cIssueBy3);
+                                    InsertToExcel(ref worksheet, "AF7", "2. " + cIssueBy4);
+
+
+
+                                    InsertToExcel(ref worksheet, "S14", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 70));
+                                    InsertToExcel(ref worksheet, "AD14", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 71));
+
+
+                                    string DD13 = db.get_QC_UserNameScan(qh.QCNo, "ผู้จัดเตรียม Part", "D");
+                                    string DD13N = db.get_QC_UserNameScan(qh.QCNo, "ผู้จัดเตรียม Part", "N");
+                                    if (!DD13N.Equals(""))
+                                    {
+                                        DD13 = DD13 + "/" + DD13N;
+                                    }
+                                    InsertToExcel(ref worksheet, "D13", DD13);
+                                    //Remark
+                                    string A1D = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "D");
+                                    string A1N = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 1", "N");
+                                    string A2D = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "D");
+                                    string A2N = db.get_QC_UserNameScan(qh.QCNo, "ประกอบ 2", "N");
+                                    if (A1D == "")
+                                        A1D = db.get_QC_UserNameScan(qh.QCNo, "SB6-1-A5", "D");
+                                    if (A1N == "")
+                                        A1N = db.get_QC_UserNameScan(qh.QCNo, "SB6-1-A5", "N");
+                                    if (A2D == "")
+                                        A2D = db.get_QC_UserNameScan(qh.QCNo, "A10-A4", "D");
+                                    if (A2N == "")
+                                        A2N = db.get_QC_UserNameScan(qh.QCNo, "A10-A4", "N");
+
+                                    if (FileName.Equals("FM-PD-013DU.08Aug26.xlsx"))
+                                    {
+                                        InsertToExcel(ref worksheet, "F79", db.get_QC_DATAPoint_AG(qh.WONo, 89));
+                                        //Main Line
+                                        
+                                        InsertToExcel(ref worksheet, "E25", A1D);
+                                        InsertToExcel(ref worksheet, "F25", A1N);
+
+                                        InsertToExcel(ref worksheet, "E38", A2D);
+                                        InsertToExcel(ref worksheet, "F38", A2N);
+
+                                        InsertToExcel(ref worksheet, "E50", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
+                                        InsertToExcel(ref worksheet, "F50", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
+
+                                        InsertToExcel(ref worksheet, "E62", db.get_QC_UserNameScan(qh.QCNo, "Test Leak2", "D"));
+                                        InsertToExcel(ref worksheet, "F62", db.get_QC_UserNameScan(qh.QCNo, "Test Leak2", "N"));
+
+                                        InsertToExcel(ref worksheet, "E69", db.get_QC_UserNameScan(qh.QCNo, "ท้ายไลน์", "D"));
+                                        InsertToExcel(ref worksheet, "F69", db.get_QC_UserNameScan(qh.QCNo, "ท้ายไลน์", "N"));
+                                    }
+                                    else
+                                    {
+                                        InsertToExcel(ref worksheet, "E84", db.get_QC_DATAPoint_AG(qh.WONo, 89));
+                                        //Main Line
+                                        InsertToExcel(ref worksheet, "E25", A1D);
+                                        InsertToExcel(ref worksheet, "F25", A1N);
+
+                                        InsertToExcel(ref worksheet, "E42", A2D);
+                                        InsertToExcel(ref worksheet, "F42", A2N);
+
+                                        InsertToExcel(ref worksheet, "E54", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "D"));
+                                        InsertToExcel(ref worksheet, "F54", db.get_QC_UserNameScan(qh.QCNo, "Test Leak", "N"));
+
+                                        InsertToExcel(ref worksheet, "E65", db.get_QC_UserNameScan(qh.QCNo, "Test Leak2", "D"));
+                                        InsertToExcel(ref worksheet, "F65", db.get_QC_UserNameScan(qh.QCNo, "Test Leak2", "N"));
+
+                                        InsertToExcel(ref worksheet, "E74", db.get_QC_UserNameScan(qh.QCNo, "ท้ายไลน์", "D"));
+                                        InsertToExcel(ref worksheet, "F74", db.get_QC_UserNameScan(qh.QCNo, "ท้ายไลน์", "N"));
+                                    }
+
+                                    //ตอก Lot//
+                                    //InsertToExcel(ref worksheet, "AE36", "LOT ( " + db.QC_GetP26LotShift(WO, 14) + " )");
+
+
+                                    tb_QCProblem pb = db.tb_QCProblems.Where(p => p.QCNo.Equals(QHNo)).FirstOrDefault();
+                                    if (pb != null)
+                                    {
+                                        if (pb.TypeProblem.Equals("Man"))
+                                        {
+                                            InsertToExcel(ref worksheet, "F15", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Machine"))
+                                        {
+                                            InsertToExcel(ref worksheet, "I15", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Method"))
+                                        {
+                                            InsertToExcel(ref worksheet, "M15", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Material"))
+                                        {
+                                            InsertToExcel(ref worksheet, "P15", "P");
+                                        }
+                                        else if (pb.TypeProblem.Equals("Other"))
+                                        {
+                                            InsertToExcel(ref worksheet, "T15", "P");
+                                            InsertToExcel(ref worksheet, "X15", pb.TypeRemark);
+                                        }
+
+                                        InsertToExcel(ref worksheet, "F16", pb.ProblemSeeBy);
+                                        InsertToExcel(ref worksheet, "N16", pb.ProblemName);
+                                        InsertToExcel(ref worksheet, "AC16", pb.ProblemWare);
+                                        InsertToExcel(ref worksheet, "F17", pb.ProblemTime);
+                                        N17 = pb.ProblemWhy.Trim();
+                                        if (N17.Length > 80)
+                                        {
+                                            N17 = pb.ProblemWhy.Substring(0, 80).Trim();
+                                            B18 = pb.ProblemWhy.Substring(80).Trim();
+                                        }
+                                        InsertToExcel(ref worksheet, "L17", N17);
+                                        InsertToExcel(ref worksheet, "A18", B18);
+
+                                        InsertToExcel(ref worksheet, "G19", pb.ProblemFix);
+                                        InsertToExcel(ref worksheet, "U20", pb.FixBy);
+                                        InsertToExcel(ref worksheet, "AE20", pb.CheckBy);
+
+                                    }
+                                    ////Scan Time///                        
+
+                                    ////Set Topic//
+                                    if (FileName.Equals("FM-PD-013DU.08Aug26.xlsx"))
+                                    {
+                                        InsertToExcel(ref worksheet, "L77", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 68));
+                                        InsertToExcel(ref worksheet, "L78", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 69));
+                                    }
+                                    else
+                                    {
+                                        InsertToExcel(ref worksheet, "L82", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 68));
+                                        InsertToExcel(ref worksheet, "L83", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 69));
+                                    }
+
+                                    //Step 1
+                                    int cRow = 24;
+                                    string Ppart = "";
+                                    string Pparg2 = "";
+                                    var QCP = db.sp_46_QCSelectWO_13_GroupPart(qh.WONo).ToList();
+                                    cRow = 24;
+                                    foreach (var rx in QCP)
+                                    {
+                                        Ppart = "";
+                                        Pparg2 = "";
+                                        cRow += 1;
+                                        if (cRow < 76)
+                                        {
+                                            Ppart = rx.PartNo;
+                                            Pparg2 = db.getItemNo(rx.PartNo);
+                                            if (rx.PartNo.ToUpper().Contains("GREASE") || rx.PartNo.ToUpper().Contains("LIQUID SOAP"))
+                                            {
+                                                Pparg2 = "";
+                                            }
+                                            if (Pparg2 != "")
+                                            {
+                                                InsertToExcel(ref worksheet, "G" + cRow.ToString(), Pparg2);
+                                                InsertToExcel(ref worksheet, "L" + cRow.ToString(), Ppart);
+                                                Ppart = rx.PartNo;
+                                                var rds = db.sp_46_QCGetValue2601(qh.WONo, Ppart).FirstOrDefault();
+                                                if (rds != null)
+                                                {
+                                                    InsertToExcel(ref worksheet, "Q" + cRow.ToString(), rds.DayN);
+                                                    InsertToExcel(ref worksheet, "R" + cRow.ToString(), rds.NightN);
+                                                    InsertToExcel(ref worksheet, "S" + cRow.ToString(), rds.Lot);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (FileName.Equals("FM-PD-013DU.08Aug26.xlsx"))
+                                    {
+                                        InsertToExcel(ref worksheet, "G77", db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 68));
+                                        InsertToExcel(ref worksheet, "G78", db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 69));
+                                        InsertToExcel(ref worksheet, "L77", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 68));
+                                        InsertToExcel(ref worksheet, "L78", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 69));
+                                    }
+                                    else
+                                    {
+                                        InsertToExcel(ref worksheet, "G82", db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 68));
+                                        InsertToExcel(ref worksheet, "G83", db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 69));
+                                        InsertToExcel(ref worksheet, "L82", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 68));
+                                        InsertToExcel(ref worksheet, "L83", db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, 69));
+                                    }
+
+
+                                    string ppA = "";
+                                    int qrs = 81;
+                                    if (FileName.Equals("FM-PD-013DU.08Aug26.xlsx"))
+                                    {
+                                        qrs = 76;
+                                    }
+                                    for (int i = 0; i < 2; i++)
+                                    {
+                                        qrs += 1;
+                                        ppA = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, 68 + i);
+                                        var rds = db.sp_46_QCGetValue2601(qh.WONo, ppA).FirstOrDefault();
+                                        if (rds != null)
+                                        {
+                                            InsertToExcel(ref worksheet, "Q" + qrs.ToString(), rds.DayN);
+                                            InsertToExcel(ref worksheet, "R" + qrs.ToString(), rds.NightN);
+                                            InsertToExcel(ref worksheet, "S" + qrs.ToString(), rds.Lot);
+                                        }
+                                    }
+
+                                    /////Step 2
+                                    ////  int crow2 = 22;
+                                    cRow = 24;
+                                    int CK = 0;
+                                    int N25 = 0;
+                                    int D25 = 0;
+                                    string chk3 = "";
+                                    for (int II = 1; II <= 89; II++)
+                                    {
+                                        cRow += 1;
+                                        Ppart = "";
+                                        Pparg2 = "";
+                                        Ppart = db.get_QC_SetDataMasterVx1(qh.FormISO, qh.PartNo, II); //Set Data
+                                        Pparg2 = db.get_QC_SetDataMaster2xV2(qh.FormISO, qh.PartNo, II);//Topic        
+                                        chk3 = db.get_QC_SetDataMaster2_95xV3(qh.FormISO, qh.PartNo, II);// set Data2
+
+                                        if (Ppart.Trim() != "")
+                                        {
+                                            InsertToExcel(ref worksheet, "AE" + cRow.ToString(), Ppart);
+                                            InsertToExcel(ref worksheet, "AA" + cRow.ToString(), Pparg2);
+                                        }
+
+                                        ////Line 1 //
+                                        CK = Convert.ToInt32(db.get_QC_DATAPoint_AG_2DxV1(qh.WONo, qh.PartNo, qh.FormISO, II));
+                                        if (Ppart.Trim() != "")
+                                        {
+                                            if (CK == 1)
+                                            {
+                                                InsertToExcel(ref worksheet, "AG" + cRow.ToString(), "OK");
+                                                D25 += 1;
+                                                if (chk3.ToLower().Equals("yes"))
+                                                {
+                                                    InsertToExcel(ref worksheet, "AG" + cRow.ToString(), db.get_QC_DATAPoint_AG2x(qh.WONo, II, "D"));
+                                                }
+
+                                            }
+                                            else if (CK == 2)
+                                            {
+                                                InsertToExcel(ref worksheet, "AH" + cRow.ToString(), "OK");
+                                                N25 += 1;
+                                                if (chk3.ToLower().Equals("yes"))
+                                                {
+                                                    InsertToExcel(ref worksheet, "AH" + cRow.ToString(), db.get_QC_DATAPoint_AG2x(qh.WONo, II, "N"));
+                                                }
+
+                                            }
+                                            else if (CK == 3)
+                                            {
+                                                D25 += 1;
+                                                N25 += 1;
+                                                if (chk3.ToLower().Equals("yes"))
+                                                {
+                                                    InsertToExcel(ref worksheet, "AG" + cRow.ToString(), db.get_QC_DATAPoint_AG2x(qh.WONo, II, "D"));
+                                                    InsertToExcel(ref worksheet, "AH" + cRow.ToString(), db.get_QC_DATAPoint_AG2x(qh.WONo, II, "N"));
+                                                }
+
+                                            }
                                         }
 
 
@@ -25633,7 +27956,15 @@ namespace StockControl
                         InsertToExcel(ref worksheet, "C6", DValue.NAME);
                         InsertToExcel(ref worksheet, "C7", DValue.CODE);
                         InsertToExcel(ref worksheet, "C8", db.get_QC_ItemCustomerNo(DValue.CODE, ""));
-                        E5 = " วัน " + Convert.ToDateTime(DValue.CreateDate).ToString("dd") + " เดือน " + Convert.ToDateTime(DValue.CreateDate).ToString("MM") + " ปี  " + Convert.ToDateTime(DValue.CreateDate).ToString("yyyy") + "";
+                        DateTime dt = Convert.ToDateTime(DValue.CreateDate);
+                        // หากต้องการอิงค่าดั้งเดิมโดยไม่สน Time Zone หรือบังคับ Kind
+                        string day = dt.ToString("dd");
+                        string month = dt.ToString("MM");
+                        string year = dt.ToString("yyyy");
+
+                        E5 = $" วัน {day} เดือน {month} ปี  {year}";
+
+                        //E5 = " วัน " + Convert.ToDateTime(DValue.CreateDate).ToString("dd") + " เดือน " + Convert.ToDateTime(DValue.CreateDate).ToString("MM") + " ปี  " + Convert.ToDateTime(DValue.CreateDate).ToString("yyyy") + "";
                         InsertToExcel(ref worksheet, "C9", E5);
                         InsertToExcel(ref worksheet, "C10", DValue.OrderQty);
                         InsertToExcel(ref worksheet, "C11", DValue.LotNo);

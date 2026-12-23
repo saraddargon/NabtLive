@@ -381,7 +381,7 @@ namespace StockControl
             }
             else
             {
-                MessageBox.Show("ยังเช็คพาร์สไม่ครบ");
+                MessageBox.Show("ยังเช็คพาร์สไม่ครบ หรือ Machine ไม่ครบ!!");
             }
 
 
@@ -1058,7 +1058,7 @@ namespace StockControl
             }
             else
             {
-                MessageBox.Show("ยังเช็คพาร์สไม่ครบ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("ยังเช็คพาร์สไม่ครบ หรือ Machine ไม่ครบ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void PirntTAGA(string AAA)
@@ -1600,6 +1600,7 @@ namespace StockControl
         private void CheckPrint()
         {
             int cc = 0;
+            int cc2 = 0;
             foreach (GridViewRowInfo rd in radGridView2.Rows)
             {
                 if (!Convert.ToString(rd.Cells["CheckOK"].Value).Equals("OK"))
@@ -1607,7 +1608,74 @@ namespace StockControl
                     cc += 1;
                 }
             }
-            if(cc==0)
+            foreach (GridViewRowInfo rd in radGridView4.Rows)
+            {
+                if (!Convert.ToString(rd.Cells["SC"].Value).Equals("OK"))
+                {
+                    cc2 += 1;
+                }
+            }
+            if (cc2 != 0)
+            {
+                //Skip//
+                if (txtWorkCenter.Text.Equals("TR10-RV-6") ||
+                    txtWorkCenter.Text.Equals("TD13-DR SUB-3") ||
+                    txtWorkCenter.Text.Equals("TD13-DR SUB-4") ||
+                    txtWorkCenter.Text.Equals("TD13-DR SUB-5"))
+
+                {
+                    cc2 = 0;
+                }
+
+                if (txtWorkCenter.Text.Equals("TD12-DR SUB-2") && txtPartNo.Text.Equals("41254048370"))
+                {
+                    cc2 = 0;
+                }
+                if (txtWorkCenter.Text.Equals("TD12-DR SUB-2") && txtPartNo.Text.Equals("41254038690"))
+                {
+                    cc2 = 0;
+                }
+                if (txtWorkCenter.Text.Equals("WH02-SERV") && (!txtPartNo.Text.Equals("41230048630N2P") && !txtPartNo.Text.Equals("41230048630P") && !txtPartNo.Text.Equals("41231048631P")))
+                {
+                    cc2 = 0;
+                }
+                if (txtWorkCenter.Text.Equals("TD20-KIT& SERVICE") &&
+                (!txtPartNo.Text.Equals("41290032820")
+                && !txtPartNo.Text.Equals("41290232820")
+                && !txtPartNo.Text.Equals("41290032850")
+                && !txtPartNo.Text.Equals("41290038053")
+                && !txtPartNo.Text.Equals("41290038183")
+                && !txtPartNo.Text.Equals("41290038361")
+                && !txtPartNo.Text.Equals("41290038671")
+                && !txtPartNo.Text.Equals("41290038681")
+                && !txtPartNo.Text.Equals("41290038690")
+                && !txtPartNo.Text.Equals("41290043321")
+                && !txtPartNo.Text.Equals("41290047011")
+                && !txtPartNo.Text.Equals("41290048050")
+                && !txtPartNo.Text.Equals("41290048160")
+                && !txtPartNo.Text.Equals("41290048291")
+                && !txtPartNo.Text.Equals("41290048371")
+                && !txtPartNo.Text.Equals("41290048630")
+                && !txtPartNo.Text.Equals("41290048710")
+                && !txtPartNo.Text.Equals("41290048720")
+                && !txtPartNo.Text.Equals("41290048970")
+                && !txtPartNo.Text.Equals("41290058161")
+                && !txtPartNo.Text.Equals("41290070012")
+                && !txtPartNo.Text.Equals("49900010730")
+                && !txtPartNo.Text.Equals("49900010740")
+                && !txtPartNo.Text.Equals("49900010750")
+                && !txtPartNo.Text.Equals("49900010770")
+                && !txtPartNo.Text.Equals("49900010820")
+                && !txtPartNo.Text.Equals("41213638260")
+                && !txtPartNo.Text.Equals("41230048971E")
+                && !txtPartNo.Text.Equals("41230038690NP")
+                && !txtPartNo.Text.Equals("41231038690")))
+                {
+                    cc2 = 0;
+                }
+            }
+
+            if (cc==0 && cc2==0)
             {
                 chkCheckPart.Checked = true;
             }
@@ -2301,6 +2369,12 @@ namespace StockControl
                 else
                 {
                     ck = true;
+                }
+                int Receipt1 = radGridView1.Rows.Count;
+                if (Receipt1==0)
+                {
+                    MessageBox.Show("ให้ทำการ Scan Receipt TAG ก่อน!!!");
+                    ck = false;
                 }
                 return ck;
             }

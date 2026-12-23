@@ -188,7 +188,7 @@ namespace StockControl
                                 {
                                     if (pds.GType.Equals("หัว"))
                                     {
-                                        if (lblSeq.Text == "ลำดับ 4" || lblSeq.Text == "ลำดับ 6" || lblSeq.Text == "ลำดับ 7" || lblSeq.Text == "ลำดับ 5")
+                                        if (lblSeq.Text == "ลำดับ 4" || lblSeq.Text == "ลำดับ 6" || lblSeq.Text == "ลำดับ 7" || lblSeq.Text == "ลำดับ 8" || lblSeq.Text == "ลำดับ 5")
                                         {
                                             CCK = 1;
                                             MessageBox.Show("โปรดใส่ค่าในช่องก่อน!", "Please. Insert Data.", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -196,7 +196,7 @@ namespace StockControl
                                     }
                                     else
                                     {
-                                        if (lblSeq.Text == "ลำดับ 5")
+                                        if (lblSeq.Text == "ลำดับ 5" || lblSeq.Text == "ลำดับ 8")
                                         {
                                             CCK = 1;
                                             MessageBox.Show("โปรดใส่ค่าในช่องก่อน!", "Please. Insert Data.", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -646,9 +646,10 @@ namespace StockControl
                     cboSelectCheckBy.Items.Add("ผู้จัดเตรียม Part");
                     cboSelectCheckBy.Items.Add("ผู้ตรวจสอบก่อนผลิต");
                     cboSelectCheckBy.Items.Add("ผู้จัดทำเอกสาร");
-                    cboSelectCheckBy.Items.Add("ประกอบ 1");
-                    cboSelectCheckBy.Items.Add("ประกอบ 2");
+                    cboSelectCheckBy.Items.Add("SB6-1-A5");
+                    cboSelectCheckBy.Items.Add("A10-A4");
                     cboSelectCheckBy.Items.Add("Test Leak");
+                    cboSelectCheckBy.Items.Add("Test Leak2");
                     cboSelectCheckBy.Items.Add("ท้ายไลน์");
                     cboSelectCheckBy.Text = "ผู้จัดทำเอกสาร";
 

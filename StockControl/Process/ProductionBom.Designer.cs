@@ -30,60 +30,60 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProductionBom));
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn42 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject7 = new Telerik.WinControls.UI.ConditionalFormattingObject();
-            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject8 = new Telerik.WinControls.UI.ConditionalFormattingObject();
-            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject9 = new Telerik.WinControls.UI.ConditionalFormattingObject();
-            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject10 = new Telerik.WinControls.UI.ConditionalFormattingObject();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn43 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn44 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn45 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn46 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn47 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn48 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn49 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn50 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn51 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewCheckBoxColumn gridViewCheckBoxColumn2 = new Telerik.WinControls.UI.GridViewCheckBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn52 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn53 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn54 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition5 = new Telerik.WinControls.UI.TableViewDefinition();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn55 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn56 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn57 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn58 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn59 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn60 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn61 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn62 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject11 = new Telerik.WinControls.UI.ConditionalFormattingObject();
-            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject12 = new Telerik.WinControls.UI.ConditionalFormattingObject();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn63 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn64 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn65 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn66 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn67 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn68 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition6 = new Telerik.WinControls.UI.TableViewDefinition();
-            Telerik.WinControls.UI.GridViewCommandColumn gridViewCommandColumn3 = new Telerik.WinControls.UI.GridViewCommandColumn();
-            Telerik.WinControls.UI.GridViewCommandColumn gridViewCommandColumn4 = new Telerik.WinControls.UI.GridViewCommandColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn69 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn70 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn71 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn72 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn73 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition7 = new Telerik.WinControls.UI.TableViewDefinition();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn74 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn75 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn76 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn77 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn78 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn79 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn80 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn81 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn82 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
-            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition8 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn83 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject13 = new Telerik.WinControls.UI.ConditionalFormattingObject();
+            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject14 = new Telerik.WinControls.UI.ConditionalFormattingObject();
+            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject15 = new Telerik.WinControls.UI.ConditionalFormattingObject();
+            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject16 = new Telerik.WinControls.UI.ConditionalFormattingObject();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn84 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn85 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn86 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn87 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn88 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn89 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn90 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn91 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn92 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewCheckBoxColumn gridViewCheckBoxColumn3 = new Telerik.WinControls.UI.GridViewCheckBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn93 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn94 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn95 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition9 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn96 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn97 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn98 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn99 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn100 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn101 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn102 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn103 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject17 = new Telerik.WinControls.UI.ConditionalFormattingObject();
+            Telerik.WinControls.UI.ConditionalFormattingObject conditionalFormattingObject18 = new Telerik.WinControls.UI.ConditionalFormattingObject();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn104 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn105 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn106 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn107 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn108 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn109 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition10 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.GridViewCommandColumn gridViewCommandColumn5 = new Telerik.WinControls.UI.GridViewCommandColumn();
+            Telerik.WinControls.UI.GridViewCommandColumn gridViewCommandColumn6 = new Telerik.WinControls.UI.GridViewCommandColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn110 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn111 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn112 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn113 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn114 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition11 = new Telerik.WinControls.UI.TableViewDefinition();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn115 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn116 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn117 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn118 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn119 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn120 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn121 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn122 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.GridViewTextBoxColumn gridViewTextBoxColumn123 = new Telerik.WinControls.UI.GridViewTextBoxColumn();
+            Telerik.WinControls.UI.TableViewDefinition tableViewDefinition12 = new Telerik.WinControls.UI.TableViewDefinition();
             this.radRibbonBar1 = new Telerik.WinControls.UI.RadRibbonBar();
             this.ribbonTab1 = new Telerik.WinControls.UI.RibbonTab();
             this.radRibbonBarGroup1 = new Telerik.WinControls.UI.RadRibbonBarGroup();
@@ -819,7 +819,7 @@
             this.dtStartTime.Size = new System.Drawing.Size(115, 20);
             this.dtStartTime.TabIndex = 111;
             this.dtStartTime.TabStop = false;
-            this.dtStartTime.Text = "02/11/2022";
+            this.dtStartTime.Text = "02/11/2565";
             this.dtStartTime.Value = new System.DateTime(2022, 11, 2, 8, 54, 55, 146);
             // 
             // radLabel24
@@ -934,7 +934,7 @@
             this.dtNdate.Size = new System.Drawing.Size(153, 20);
             this.dtNdate.TabIndex = 4;
             this.dtNdate.TabStop = false;
-            this.dtNdate.Text = "26/Sep/2018";
+            this.dtNdate.Text = "26/ก.ย./2561";
             this.dtNdate.Value = new System.DateTime(2018, 9, 26, 14, 2, 20, 298);
             // 
             // dtDate
@@ -944,7 +944,7 @@
             this.dtDate.Size = new System.Drawing.Size(53, 20);
             this.dtDate.TabIndex = 3;
             this.dtDate.TabStop = false;
-            this.dtDate.Text = "Sunday, September 23, 2018";
+            this.dtDate.Text = "23 กันยายน 2561";
             this.dtDate.Value = new System.DateTime(2018, 9, 23, 14, 16, 48, 927);
             this.dtDate.Visible = false;
             // 
@@ -1253,135 +1253,135 @@
             this.radGridView2.MasterTemplate.AllowRowHeaderContextMenu = false;
             this.radGridView2.MasterTemplate.AllowRowResize = false;
             this.radGridView2.MasterTemplate.AutoGenerateColumns = false;
-            conditionalFormattingObject7.ApplyToRow = true;
-            conditionalFormattingObject7.CellBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject7.CellForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject7.Name = "NewConditionA";
-            conditionalFormattingObject7.RowBackColor = System.Drawing.Color.GreenYellow;
-            conditionalFormattingObject7.RowForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject7.TValue1 = "A";
-            conditionalFormattingObject8.ApplyToRow = true;
-            conditionalFormattingObject8.CellBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject8.CellForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject8.Name = "NewConditionB";
-            conditionalFormattingObject8.RowBackColor = System.Drawing.Color.NavajoWhite;
-            conditionalFormattingObject8.RowForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject8.TValue1 = "B";
-            conditionalFormattingObject9.ApplyToRow = true;
-            conditionalFormattingObject9.CellBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject9.CellForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject9.Name = "NewConditionC";
-            conditionalFormattingObject9.RowBackColor = System.Drawing.Color.LightPink;
-            conditionalFormattingObject9.RowForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject9.TValue1 = "C";
-            conditionalFormattingObject10.ApplyToRow = true;
-            conditionalFormattingObject10.CellBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject10.CellForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject10.Name = "NewConditionD";
-            conditionalFormattingObject10.RowBackColor = System.Drawing.Color.LightCoral;
-            conditionalFormattingObject10.RowForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject10.TValue1 = "E";
-            gridViewTextBoxColumn42.ConditionalFormattingObjectList.Add(conditionalFormattingObject7);
-            gridViewTextBoxColumn42.ConditionalFormattingObjectList.Add(conditionalFormattingObject8);
-            gridViewTextBoxColumn42.ConditionalFormattingObjectList.Add(conditionalFormattingObject9);
-            gridViewTextBoxColumn42.ConditionalFormattingObjectList.Add(conditionalFormattingObject10);
-            gridViewTextBoxColumn42.FieldName = "STA";
-            gridViewTextBoxColumn42.HeaderText = "STA";
-            gridViewTextBoxColumn42.IsVisible = false;
-            gridViewTextBoxColumn42.Name = "STA";
-            gridViewTextBoxColumn43.EnableExpressionEditor = false;
-            gridViewTextBoxColumn43.FieldName = "No";
-            gridViewTextBoxColumn43.HeaderText = "No.";
-            gridViewTextBoxColumn43.Name = "No";
-            gridViewTextBoxColumn43.ReadOnly = true;
-            gridViewTextBoxColumn44.EnableExpressionEditor = false;
-            gridViewTextBoxColumn44.FieldName = "CheckOK";
-            gridViewTextBoxColumn44.HeaderText = "Check";
-            gridViewTextBoxColumn44.Name = "CheckOK";
-            gridViewTextBoxColumn44.ReadOnly = true;
-            gridViewTextBoxColumn44.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn44.Width = 72;
-            gridViewTextBoxColumn45.EnableExpressionEditor = false;
-            gridViewTextBoxColumn45.FieldName = "PartNoRM";
-            gridViewTextBoxColumn45.HeaderText = "Item No";
-            gridViewTextBoxColumn45.Name = "PartNoRM";
-            gridViewTextBoxColumn45.ReadOnly = true;
-            gridViewTextBoxColumn45.Width = 114;
-            gridViewTextBoxColumn46.EnableExpressionEditor = false;
-            gridViewTextBoxColumn46.FieldName = "PartName";
-            gridViewTextBoxColumn46.HeaderText = "Item Name";
-            gridViewTextBoxColumn46.Name = "ItemName";
-            gridViewTextBoxColumn46.ReadOnly = true;
-            gridViewTextBoxColumn46.Width = 137;
-            gridViewTextBoxColumn47.FieldName = "LotNo";
-            gridViewTextBoxColumn47.HeaderText = "LotNo";
-            gridViewTextBoxColumn47.Name = "LotNo";
-            gridViewTextBoxColumn47.ReadOnly = true;
-            gridViewTextBoxColumn47.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn47.Width = 100;
-            gridViewTextBoxColumn48.EnableExpressionEditor = false;
-            gridViewTextBoxColumn48.FieldName = "Supplier";
-            gridViewTextBoxColumn48.HeaderText = "Supplier";
-            gridViewTextBoxColumn48.Name = "Supplier";
-            gridViewTextBoxColumn48.ReadOnly = true;
-            gridViewTextBoxColumn48.Width = 121;
-            gridViewTextBoxColumn49.EnableExpressionEditor = false;
-            gridViewTextBoxColumn49.FieldName = "Shelf";
-            gridViewTextBoxColumn49.HeaderText = "Shelves";
-            gridViewTextBoxColumn49.Name = "Shelves";
-            gridViewTextBoxColumn49.ReadOnly = true;
-            gridViewTextBoxColumn49.Width = 80;
-            gridViewTextBoxColumn50.EnableExpressionEditor = false;
-            gridViewTextBoxColumn50.FieldName = "UseQty";
-            gridViewTextBoxColumn50.FormatString = "{0:N0}";
-            gridViewTextBoxColumn50.HeaderText = "Qty/Unit";
-            gridViewTextBoxColumn50.Name = "Qty";
-            gridViewTextBoxColumn50.ReadOnly = true;
-            gridViewTextBoxColumn50.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn50.Width = 77;
-            gridViewTextBoxColumn51.EnableExpressionEditor = false;
-            gridViewTextBoxColumn51.FieldName = "TotalUse";
-            gridViewTextBoxColumn51.FormatString = "{0:N0}";
-            gridViewTextBoxColumn51.HeaderText = "Total Use";
-            gridViewTextBoxColumn51.Name = "Total";
-            gridViewTextBoxColumn51.ReadOnly = true;
-            gridViewTextBoxColumn51.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn51.Width = 73;
-            gridViewCheckBoxColumn2.FieldName = "CheckSkip";
-            gridViewCheckBoxColumn2.HeaderText = "SKIP";
-            gridViewCheckBoxColumn2.Name = "SKIP";
-            gridViewCheckBoxColumn2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn52.FieldName = "id";
-            gridViewTextBoxColumn52.HeaderText = "refid";
-            gridViewTextBoxColumn52.Name = "id";
-            gridViewTextBoxColumn52.ReadOnly = true;
-            gridViewTextBoxColumn53.FieldName = "DayN";
-            gridViewTextBoxColumn53.HeaderText = "DayN";
-            gridViewTextBoxColumn53.Name = "DayN";
-            gridViewTextBoxColumn53.ReadOnly = true;
-            gridViewTextBoxColumn53.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn54.FieldName = "NightN";
-            gridViewTextBoxColumn54.HeaderText = "NightN";
-            gridViewTextBoxColumn54.Name = "NightN";
-            gridViewTextBoxColumn54.ReadOnly = true;
-            gridViewTextBoxColumn54.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            conditionalFormattingObject13.ApplyToRow = true;
+            conditionalFormattingObject13.CellBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject13.CellForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject13.Name = "NewConditionA";
+            conditionalFormattingObject13.RowBackColor = System.Drawing.Color.GreenYellow;
+            conditionalFormattingObject13.RowForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject13.TValue1 = "A";
+            conditionalFormattingObject14.ApplyToRow = true;
+            conditionalFormattingObject14.CellBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject14.CellForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject14.Name = "NewConditionB";
+            conditionalFormattingObject14.RowBackColor = System.Drawing.Color.NavajoWhite;
+            conditionalFormattingObject14.RowForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject14.TValue1 = "B";
+            conditionalFormattingObject15.ApplyToRow = true;
+            conditionalFormattingObject15.CellBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject15.CellForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject15.Name = "NewConditionC";
+            conditionalFormattingObject15.RowBackColor = System.Drawing.Color.LightPink;
+            conditionalFormattingObject15.RowForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject15.TValue1 = "C";
+            conditionalFormattingObject16.ApplyToRow = true;
+            conditionalFormattingObject16.CellBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject16.CellForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject16.Name = "NewConditionD";
+            conditionalFormattingObject16.RowBackColor = System.Drawing.Color.LightCoral;
+            conditionalFormattingObject16.RowForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject16.TValue1 = "E";
+            gridViewTextBoxColumn83.ConditionalFormattingObjectList.Add(conditionalFormattingObject13);
+            gridViewTextBoxColumn83.ConditionalFormattingObjectList.Add(conditionalFormattingObject14);
+            gridViewTextBoxColumn83.ConditionalFormattingObjectList.Add(conditionalFormattingObject15);
+            gridViewTextBoxColumn83.ConditionalFormattingObjectList.Add(conditionalFormattingObject16);
+            gridViewTextBoxColumn83.FieldName = "STA";
+            gridViewTextBoxColumn83.HeaderText = "STA";
+            gridViewTextBoxColumn83.IsVisible = false;
+            gridViewTextBoxColumn83.Name = "STA";
+            gridViewTextBoxColumn84.EnableExpressionEditor = false;
+            gridViewTextBoxColumn84.FieldName = "No";
+            gridViewTextBoxColumn84.HeaderText = "No.";
+            gridViewTextBoxColumn84.Name = "No";
+            gridViewTextBoxColumn84.ReadOnly = true;
+            gridViewTextBoxColumn85.EnableExpressionEditor = false;
+            gridViewTextBoxColumn85.FieldName = "CheckOK";
+            gridViewTextBoxColumn85.HeaderText = "Check";
+            gridViewTextBoxColumn85.Name = "CheckOK";
+            gridViewTextBoxColumn85.ReadOnly = true;
+            gridViewTextBoxColumn85.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn85.Width = 72;
+            gridViewTextBoxColumn86.EnableExpressionEditor = false;
+            gridViewTextBoxColumn86.FieldName = "PartNoRM";
+            gridViewTextBoxColumn86.HeaderText = "Item No";
+            gridViewTextBoxColumn86.Name = "PartNoRM";
+            gridViewTextBoxColumn86.ReadOnly = true;
+            gridViewTextBoxColumn86.Width = 114;
+            gridViewTextBoxColumn87.EnableExpressionEditor = false;
+            gridViewTextBoxColumn87.FieldName = "PartName";
+            gridViewTextBoxColumn87.HeaderText = "Item Name";
+            gridViewTextBoxColumn87.Name = "ItemName";
+            gridViewTextBoxColumn87.ReadOnly = true;
+            gridViewTextBoxColumn87.Width = 137;
+            gridViewTextBoxColumn88.FieldName = "LotNo";
+            gridViewTextBoxColumn88.HeaderText = "LotNo";
+            gridViewTextBoxColumn88.Name = "LotNo";
+            gridViewTextBoxColumn88.ReadOnly = true;
+            gridViewTextBoxColumn88.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn88.Width = 100;
+            gridViewTextBoxColumn89.EnableExpressionEditor = false;
+            gridViewTextBoxColumn89.FieldName = "Supplier";
+            gridViewTextBoxColumn89.HeaderText = "Supplier";
+            gridViewTextBoxColumn89.Name = "Supplier";
+            gridViewTextBoxColumn89.ReadOnly = true;
+            gridViewTextBoxColumn89.Width = 121;
+            gridViewTextBoxColumn90.EnableExpressionEditor = false;
+            gridViewTextBoxColumn90.FieldName = "Shelf";
+            gridViewTextBoxColumn90.HeaderText = "Shelves";
+            gridViewTextBoxColumn90.Name = "Shelves";
+            gridViewTextBoxColumn90.ReadOnly = true;
+            gridViewTextBoxColumn90.Width = 80;
+            gridViewTextBoxColumn91.EnableExpressionEditor = false;
+            gridViewTextBoxColumn91.FieldName = "UseQty";
+            gridViewTextBoxColumn91.FormatString = "{0:N0}";
+            gridViewTextBoxColumn91.HeaderText = "Qty/Unit";
+            gridViewTextBoxColumn91.Name = "Qty";
+            gridViewTextBoxColumn91.ReadOnly = true;
+            gridViewTextBoxColumn91.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn91.Width = 77;
+            gridViewTextBoxColumn92.EnableExpressionEditor = false;
+            gridViewTextBoxColumn92.FieldName = "TotalUse";
+            gridViewTextBoxColumn92.FormatString = "{0:N0}";
+            gridViewTextBoxColumn92.HeaderText = "Total Use";
+            gridViewTextBoxColumn92.Name = "Total";
+            gridViewTextBoxColumn92.ReadOnly = true;
+            gridViewTextBoxColumn92.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn92.Width = 73;
+            gridViewCheckBoxColumn3.FieldName = "CheckSkip";
+            gridViewCheckBoxColumn3.HeaderText = "SKIP";
+            gridViewCheckBoxColumn3.Name = "SKIP";
+            gridViewCheckBoxColumn3.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn93.FieldName = "id";
+            gridViewTextBoxColumn93.HeaderText = "refid";
+            gridViewTextBoxColumn93.Name = "id";
+            gridViewTextBoxColumn93.ReadOnly = true;
+            gridViewTextBoxColumn94.FieldName = "DayN";
+            gridViewTextBoxColumn94.HeaderText = "DayN";
+            gridViewTextBoxColumn94.Name = "DayN";
+            gridViewTextBoxColumn94.ReadOnly = true;
+            gridViewTextBoxColumn94.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn95.FieldName = "NightN";
+            gridViewTextBoxColumn95.HeaderText = "NightN";
+            gridViewTextBoxColumn95.Name = "NightN";
+            gridViewTextBoxColumn95.ReadOnly = true;
+            gridViewTextBoxColumn95.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             this.radGridView2.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewTextBoxColumn42,
-            gridViewTextBoxColumn43,
-            gridViewTextBoxColumn44,
-            gridViewTextBoxColumn45,
-            gridViewTextBoxColumn46,
-            gridViewTextBoxColumn47,
-            gridViewTextBoxColumn48,
-            gridViewTextBoxColumn49,
-            gridViewTextBoxColumn50,
-            gridViewTextBoxColumn51,
-            gridViewCheckBoxColumn2,
-            gridViewTextBoxColumn52,
-            gridViewTextBoxColumn53,
-            gridViewTextBoxColumn54});
+            gridViewTextBoxColumn83,
+            gridViewTextBoxColumn84,
+            gridViewTextBoxColumn85,
+            gridViewTextBoxColumn86,
+            gridViewTextBoxColumn87,
+            gridViewTextBoxColumn88,
+            gridViewTextBoxColumn89,
+            gridViewTextBoxColumn90,
+            gridViewTextBoxColumn91,
+            gridViewTextBoxColumn92,
+            gridViewCheckBoxColumn3,
+            gridViewTextBoxColumn93,
+            gridViewTextBoxColumn94,
+            gridViewTextBoxColumn95});
             this.radGridView2.MasterTemplate.SelectionMode = Telerik.WinControls.UI.GridViewSelectionMode.CellSelect;
-            this.radGridView2.MasterTemplate.ViewDefinition = tableViewDefinition5;
+            this.radGridView2.MasterTemplate.ViewDefinition = tableViewDefinition9;
             this.radGridView2.Name = "radGridView2";
             this.radGridView2.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.radGridView2.ShowGroupPanel = false;
@@ -1544,114 +1544,114 @@
             this.radGridView1.MasterTemplate.AllowRowHeaderContextMenu = false;
             this.radGridView1.MasterTemplate.AllowRowResize = false;
             this.radGridView1.MasterTemplate.AutoGenerateColumns = false;
-            gridViewTextBoxColumn55.EnableExpressionEditor = false;
-            gridViewTextBoxColumn55.FieldName = "No";
-            gridViewTextBoxColumn55.HeaderText = "No.";
-            gridViewTextBoxColumn55.Name = "No";
-            gridViewTextBoxColumn56.FieldName = "OrderNo";
-            gridViewTextBoxColumn56.HeaderText = "Document No";
-            gridViewTextBoxColumn56.Name = "OrderNo";
-            gridViewTextBoxColumn56.Width = 120;
-            gridViewTextBoxColumn57.EnableExpressionEditor = false;
-            gridViewTextBoxColumn57.FieldName = "OfTAG";
-            gridViewTextBoxColumn57.HeaderText = "of TAG";
-            gridViewTextBoxColumn57.Name = "OfTAG";
-            gridViewTextBoxColumn57.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn57.Width = 130;
-            gridViewTextBoxColumn58.EnableExpressionEditor = false;
-            gridViewTextBoxColumn58.FieldName = "PartNo";
-            gridViewTextBoxColumn58.HeaderText = "PartNo";
-            gridViewTextBoxColumn58.Name = "PartNo";
-            gridViewTextBoxColumn58.Width = 124;
-            gridViewTextBoxColumn59.EnableExpressionEditor = false;
-            gridViewTextBoxColumn59.FieldName = "Qty";
-            gridViewTextBoxColumn59.FormatString = "{0:N0}";
-            gridViewTextBoxColumn59.HeaderText = "Quantity";
-            gridViewTextBoxColumn59.Name = "Qty";
-            gridViewTextBoxColumn59.TextAlignment = System.Drawing.ContentAlignment.MiddleRight;
-            gridViewTextBoxColumn59.Width = 96;
-            gridViewTextBoxColumn60.EnableExpressionEditor = false;
-            gridViewTextBoxColumn60.FieldName = "SNP";
-            gridViewTextBoxColumn60.FormatString = "{0:N0}";
-            gridViewTextBoxColumn60.HeaderText = "Order Qty";
-            gridViewTextBoxColumn60.Name = "SNP";
-            gridViewTextBoxColumn60.TextAlignment = System.Drawing.ContentAlignment.MiddleRight;
-            gridViewTextBoxColumn60.Width = 90;
-            gridViewTextBoxColumn61.FieldName = "LotNo";
-            gridViewTextBoxColumn61.HeaderText = "Lot No";
-            gridViewTextBoxColumn61.Name = "LotNo";
-            gridViewTextBoxColumn61.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn61.Width = 100;
-            conditionalFormattingObject11.CellBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject11.CellForeColor = System.Drawing.Color.Red;
-            conditionalFormattingObject11.Name = "ss";
-            conditionalFormattingObject11.RowBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject11.RowForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject11.TValue1 = "Waiting";
-            conditionalFormattingObject12.CellBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject12.CellForeColor = System.Drawing.Color.Green;
-            conditionalFormattingObject12.Name = "ss1";
-            conditionalFormattingObject12.RowBackColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject12.RowForeColor = System.Drawing.Color.Empty;
-            conditionalFormattingObject12.TValue1 = "Completed";
-            gridViewTextBoxColumn62.ConditionalFormattingObjectList.Add(conditionalFormattingObject11);
-            gridViewTextBoxColumn62.ConditionalFormattingObjectList.Add(conditionalFormattingObject12);
-            gridViewTextBoxColumn62.EnableExpressionEditor = false;
-            gridViewTextBoxColumn62.FieldName = "SStatus";
-            gridViewTextBoxColumn62.HeaderText = "Status";
-            gridViewTextBoxColumn62.Name = "Status";
-            gridViewTextBoxColumn62.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn62.Width = 120;
-            gridViewTextBoxColumn63.EnableExpressionEditor = false;
-            gridViewTextBoxColumn63.FieldName = "CreateBy";
-            gridViewTextBoxColumn63.HeaderText = "CreateBy";
-            gridViewTextBoxColumn63.Name = "CreateBy";
-            gridViewTextBoxColumn63.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn63.Width = 116;
-            gridViewTextBoxColumn64.EnableExpressionEditor = false;
-            gridViewTextBoxColumn64.FieldName = "CreateDate";
-            gridViewTextBoxColumn64.HeaderText = "CreateDate";
-            gridViewTextBoxColumn64.Name = "CreateDate";
-            gridViewTextBoxColumn64.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn64.Width = 96;
-            gridViewTextBoxColumn65.FieldName = "DateCreate";
-            gridViewTextBoxColumn65.HeaderText = "Date Create";
-            gridViewTextBoxColumn65.Name = "DateCreate";
-            gridViewTextBoxColumn65.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn65.Width = 120;
-            gridViewTextBoxColumn66.FieldName = "id";
-            gridViewTextBoxColumn66.HeaderText = "id";
-            gridViewTextBoxColumn66.IsVisible = false;
-            gridViewTextBoxColumn66.Name = "id";
-            gridViewTextBoxColumn66.ReadOnly = true;
-            gridViewTextBoxColumn66.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn67.FieldName = "QCTAGPD";
-            gridViewTextBoxColumn67.HeaderText = "QC Check";
-            gridViewTextBoxColumn67.Name = "QCTAG";
-            gridViewTextBoxColumn67.ReadOnly = true;
-            gridViewTextBoxColumn67.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn67.Width = 100;
-            gridViewTextBoxColumn68.FieldName = "PKTAG";
-            gridViewTextBoxColumn68.HeaderText = "PD TAG";
-            gridViewTextBoxColumn68.Name = "PKTAG";
-            gridViewTextBoxColumn68.Width = 200;
+            gridViewTextBoxColumn96.EnableExpressionEditor = false;
+            gridViewTextBoxColumn96.FieldName = "No";
+            gridViewTextBoxColumn96.HeaderText = "No.";
+            gridViewTextBoxColumn96.Name = "No";
+            gridViewTextBoxColumn97.FieldName = "OrderNo";
+            gridViewTextBoxColumn97.HeaderText = "Document No";
+            gridViewTextBoxColumn97.Name = "OrderNo";
+            gridViewTextBoxColumn97.Width = 120;
+            gridViewTextBoxColumn98.EnableExpressionEditor = false;
+            gridViewTextBoxColumn98.FieldName = "OfTAG";
+            gridViewTextBoxColumn98.HeaderText = "of TAG";
+            gridViewTextBoxColumn98.Name = "OfTAG";
+            gridViewTextBoxColumn98.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn98.Width = 130;
+            gridViewTextBoxColumn99.EnableExpressionEditor = false;
+            gridViewTextBoxColumn99.FieldName = "PartNo";
+            gridViewTextBoxColumn99.HeaderText = "PartNo";
+            gridViewTextBoxColumn99.Name = "PartNo";
+            gridViewTextBoxColumn99.Width = 124;
+            gridViewTextBoxColumn100.EnableExpressionEditor = false;
+            gridViewTextBoxColumn100.FieldName = "Qty";
+            gridViewTextBoxColumn100.FormatString = "{0:N0}";
+            gridViewTextBoxColumn100.HeaderText = "Quantity";
+            gridViewTextBoxColumn100.Name = "Qty";
+            gridViewTextBoxColumn100.TextAlignment = System.Drawing.ContentAlignment.MiddleRight;
+            gridViewTextBoxColumn100.Width = 96;
+            gridViewTextBoxColumn101.EnableExpressionEditor = false;
+            gridViewTextBoxColumn101.FieldName = "SNP";
+            gridViewTextBoxColumn101.FormatString = "{0:N0}";
+            gridViewTextBoxColumn101.HeaderText = "Order Qty";
+            gridViewTextBoxColumn101.Name = "SNP";
+            gridViewTextBoxColumn101.TextAlignment = System.Drawing.ContentAlignment.MiddleRight;
+            gridViewTextBoxColumn101.Width = 90;
+            gridViewTextBoxColumn102.FieldName = "LotNo";
+            gridViewTextBoxColumn102.HeaderText = "Lot No";
+            gridViewTextBoxColumn102.Name = "LotNo";
+            gridViewTextBoxColumn102.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn102.Width = 100;
+            conditionalFormattingObject17.CellBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject17.CellForeColor = System.Drawing.Color.Red;
+            conditionalFormattingObject17.Name = "ss";
+            conditionalFormattingObject17.RowBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject17.RowForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject17.TValue1 = "Waiting";
+            conditionalFormattingObject18.CellBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject18.CellForeColor = System.Drawing.Color.Green;
+            conditionalFormattingObject18.Name = "ss1";
+            conditionalFormattingObject18.RowBackColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject18.RowForeColor = System.Drawing.Color.Empty;
+            conditionalFormattingObject18.TValue1 = "Completed";
+            gridViewTextBoxColumn103.ConditionalFormattingObjectList.Add(conditionalFormattingObject17);
+            gridViewTextBoxColumn103.ConditionalFormattingObjectList.Add(conditionalFormattingObject18);
+            gridViewTextBoxColumn103.EnableExpressionEditor = false;
+            gridViewTextBoxColumn103.FieldName = "SStatus";
+            gridViewTextBoxColumn103.HeaderText = "Status";
+            gridViewTextBoxColumn103.Name = "Status";
+            gridViewTextBoxColumn103.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn103.Width = 120;
+            gridViewTextBoxColumn104.EnableExpressionEditor = false;
+            gridViewTextBoxColumn104.FieldName = "CreateBy";
+            gridViewTextBoxColumn104.HeaderText = "CreateBy";
+            gridViewTextBoxColumn104.Name = "CreateBy";
+            gridViewTextBoxColumn104.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn104.Width = 116;
+            gridViewTextBoxColumn105.EnableExpressionEditor = false;
+            gridViewTextBoxColumn105.FieldName = "CreateDate";
+            gridViewTextBoxColumn105.HeaderText = "CreateDate";
+            gridViewTextBoxColumn105.Name = "CreateDate";
+            gridViewTextBoxColumn105.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn105.Width = 96;
+            gridViewTextBoxColumn106.FieldName = "DateCreate";
+            gridViewTextBoxColumn106.HeaderText = "Date Create";
+            gridViewTextBoxColumn106.Name = "DateCreate";
+            gridViewTextBoxColumn106.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn106.Width = 120;
+            gridViewTextBoxColumn107.FieldName = "id";
+            gridViewTextBoxColumn107.HeaderText = "id";
+            gridViewTextBoxColumn107.IsVisible = false;
+            gridViewTextBoxColumn107.Name = "id";
+            gridViewTextBoxColumn107.ReadOnly = true;
+            gridViewTextBoxColumn107.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn108.FieldName = "QCTAGPD";
+            gridViewTextBoxColumn108.HeaderText = "QC Check";
+            gridViewTextBoxColumn108.Name = "QCTAG";
+            gridViewTextBoxColumn108.ReadOnly = true;
+            gridViewTextBoxColumn108.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn108.Width = 100;
+            gridViewTextBoxColumn109.FieldName = "PKTAG";
+            gridViewTextBoxColumn109.HeaderText = "PD TAG";
+            gridViewTextBoxColumn109.Name = "PKTAG";
+            gridViewTextBoxColumn109.Width = 200;
             this.radGridView1.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewTextBoxColumn55,
-            gridViewTextBoxColumn56,
-            gridViewTextBoxColumn57,
-            gridViewTextBoxColumn58,
-            gridViewTextBoxColumn59,
-            gridViewTextBoxColumn60,
-            gridViewTextBoxColumn61,
-            gridViewTextBoxColumn62,
-            gridViewTextBoxColumn63,
-            gridViewTextBoxColumn64,
-            gridViewTextBoxColumn65,
-            gridViewTextBoxColumn66,
-            gridViewTextBoxColumn67,
-            gridViewTextBoxColumn68});
+            gridViewTextBoxColumn96,
+            gridViewTextBoxColumn97,
+            gridViewTextBoxColumn98,
+            gridViewTextBoxColumn99,
+            gridViewTextBoxColumn100,
+            gridViewTextBoxColumn101,
+            gridViewTextBoxColumn102,
+            gridViewTextBoxColumn103,
+            gridViewTextBoxColumn104,
+            gridViewTextBoxColumn105,
+            gridViewTextBoxColumn106,
+            gridViewTextBoxColumn107,
+            gridViewTextBoxColumn108,
+            gridViewTextBoxColumn109});
             this.radGridView1.MasterTemplate.SelectionMode = Telerik.WinControls.UI.GridViewSelectionMode.CellSelect;
-            this.radGridView1.MasterTemplate.ViewDefinition = tableViewDefinition6;
+            this.radGridView1.MasterTemplate.ViewDefinition = tableViewDefinition10;
             this.radGridView1.Name = "radGridView1";
             this.radGridView1.ReadOnly = true;
             this.radGridView1.RightToLeft = System.Windows.Forms.RightToLeft.No;
@@ -1875,55 +1875,55 @@
             this.radGridView3.MasterTemplate.AllowRowHeaderContextMenu = false;
             this.radGridView3.MasterTemplate.AllowRowResize = false;
             this.radGridView3.MasterTemplate.AutoGenerateColumns = false;
-            gridViewCommandColumn3.DefaultText = "Check";
-            gridViewCommandColumn3.FieldName = "Check";
-            gridViewCommandColumn3.HeaderText = "Check";
-            gridViewCommandColumn3.Name = "Check";
-            gridViewCommandColumn3.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewCommandColumn3.UseDefaultText = true;
-            gridViewCommandColumn3.Width = 80;
-            gridViewCommandColumn4.DefaultText = "OPEN";
-            gridViewCommandColumn4.HeaderText = "OPEN";
-            gridViewCommandColumn4.IsVisible = false;
-            gridViewCommandColumn4.Name = "Open";
-            gridViewCommandColumn4.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewCommandColumn4.UseDefaultText = true;
-            gridViewCommandColumn4.Width = 70;
-            gridViewTextBoxColumn69.EnableExpressionEditor = false;
-            gridViewTextBoxColumn69.FieldName = "QNo";
-            gridViewTextBoxColumn69.HeaderText = "No.";
-            gridViewTextBoxColumn69.Name = "QNo";
-            gridViewTextBoxColumn69.ReadOnly = true;
-            gridViewTextBoxColumn69.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn70.FieldName = "FormISO";
-            gridViewTextBoxColumn70.HeaderText = "Document No";
-            gridViewTextBoxColumn70.Name = "FormISO";
-            gridViewTextBoxColumn70.Width = 150;
-            gridViewTextBoxColumn71.FieldName = "FormName";
-            gridViewTextBoxColumn71.HeaderText = "Description";
-            gridViewTextBoxColumn71.Name = "QDesc";
-            gridViewTextBoxColumn71.Width = 350;
-            gridViewTextBoxColumn72.FieldName = "Status";
-            gridViewTextBoxColumn72.HeaderText = "Status";
-            gridViewTextBoxColumn72.Name = "QStatus";
-            gridViewTextBoxColumn72.ReadOnly = true;
-            gridViewTextBoxColumn72.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn72.Width = 90;
-            gridViewTextBoxColumn73.FieldName = "FromFile";
-            gridViewTextBoxColumn73.HeaderText = "FromFile";
-            gridViewTextBoxColumn73.Name = "IFormFile";
-            gridViewTextBoxColumn73.ReadOnly = true;
-            gridViewTextBoxColumn73.Width = 120;
+            gridViewCommandColumn5.DefaultText = "Check";
+            gridViewCommandColumn5.FieldName = "Check";
+            gridViewCommandColumn5.HeaderText = "Check";
+            gridViewCommandColumn5.Name = "Check";
+            gridViewCommandColumn5.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewCommandColumn5.UseDefaultText = true;
+            gridViewCommandColumn5.Width = 80;
+            gridViewCommandColumn6.DefaultText = "OPEN";
+            gridViewCommandColumn6.HeaderText = "OPEN";
+            gridViewCommandColumn6.IsVisible = false;
+            gridViewCommandColumn6.Name = "Open";
+            gridViewCommandColumn6.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewCommandColumn6.UseDefaultText = true;
+            gridViewCommandColumn6.Width = 70;
+            gridViewTextBoxColumn110.EnableExpressionEditor = false;
+            gridViewTextBoxColumn110.FieldName = "QNo";
+            gridViewTextBoxColumn110.HeaderText = "No.";
+            gridViewTextBoxColumn110.Name = "QNo";
+            gridViewTextBoxColumn110.ReadOnly = true;
+            gridViewTextBoxColumn110.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn111.FieldName = "FormISO";
+            gridViewTextBoxColumn111.HeaderText = "Document No";
+            gridViewTextBoxColumn111.Name = "FormISO";
+            gridViewTextBoxColumn111.Width = 150;
+            gridViewTextBoxColumn112.FieldName = "FormName";
+            gridViewTextBoxColumn112.HeaderText = "Description";
+            gridViewTextBoxColumn112.Name = "QDesc";
+            gridViewTextBoxColumn112.Width = 350;
+            gridViewTextBoxColumn113.FieldName = "Status";
+            gridViewTextBoxColumn113.HeaderText = "Status";
+            gridViewTextBoxColumn113.Name = "QStatus";
+            gridViewTextBoxColumn113.ReadOnly = true;
+            gridViewTextBoxColumn113.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn113.Width = 90;
+            gridViewTextBoxColumn114.FieldName = "FromFile";
+            gridViewTextBoxColumn114.HeaderText = "FromFile";
+            gridViewTextBoxColumn114.Name = "IFormFile";
+            gridViewTextBoxColumn114.ReadOnly = true;
+            gridViewTextBoxColumn114.Width = 120;
             this.radGridView3.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewCommandColumn3,
-            gridViewCommandColumn4,
-            gridViewTextBoxColumn69,
-            gridViewTextBoxColumn70,
-            gridViewTextBoxColumn71,
-            gridViewTextBoxColumn72,
-            gridViewTextBoxColumn73});
+            gridViewCommandColumn5,
+            gridViewCommandColumn6,
+            gridViewTextBoxColumn110,
+            gridViewTextBoxColumn111,
+            gridViewTextBoxColumn112,
+            gridViewTextBoxColumn113,
+            gridViewTextBoxColumn114});
             this.radGridView3.MasterTemplate.SelectionMode = Telerik.WinControls.UI.GridViewSelectionMode.CellSelect;
-            this.radGridView3.MasterTemplate.ViewDefinition = tableViewDefinition7;
+            this.radGridView3.MasterTemplate.ViewDefinition = tableViewDefinition11;
             this.radGridView3.Name = "radGridView3";
             this.radGridView3.ReadOnly = true;
             this.radGridView3.RightToLeft = System.Windows.Forms.RightToLeft.No;
@@ -1968,64 +1968,64 @@
             this.radGridView4.MasterTemplate.AllowRowHeaderContextMenu = false;
             this.radGridView4.MasterTemplate.AllowRowResize = false;
             this.radGridView4.MasterTemplate.AutoGenerateColumns = false;
-            gridViewTextBoxColumn74.FieldName = "Seq";
-            gridViewTextBoxColumn74.HeaderText = "Seq";
-            gridViewTextBoxColumn74.Name = "Seq";
-            gridViewTextBoxColumn74.ReadOnly = true;
-            gridViewTextBoxColumn74.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn74.Width = 60;
-            gridViewTextBoxColumn75.FieldName = "DayN";
-            gridViewTextBoxColumn75.HeaderText = "DayN";
-            gridViewTextBoxColumn75.Name = "DayN";
-            gridViewTextBoxColumn75.ReadOnly = true;
-            gridViewTextBoxColumn75.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn76.FieldName = "Night";
-            gridViewTextBoxColumn76.HeaderText = "Night";
-            gridViewTextBoxColumn76.Name = "Night";
-            gridViewTextBoxColumn76.ReadOnly = true;
-            gridViewTextBoxColumn76.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn77.FieldName = "StepPart";
-            gridViewTextBoxColumn77.HeaderText = "Step";
-            gridViewTextBoxColumn77.IsVisible = false;
-            gridViewTextBoxColumn77.Name = "StepPart";
-            gridViewTextBoxColumn77.ReadOnly = true;
-            gridViewTextBoxColumn77.Width = 200;
-            gridViewTextBoxColumn78.FieldName = "Toppic";
-            gridViewTextBoxColumn78.HeaderText = "Toppic";
-            gridViewTextBoxColumn78.Name = "Toppic";
-            gridViewTextBoxColumn78.ReadOnly = true;
-            gridViewTextBoxColumn78.Width = 200;
-            gridViewTextBoxColumn79.FieldName = "SetData";
-            gridViewTextBoxColumn79.HeaderText = "SetData";
-            gridViewTextBoxColumn79.Name = "SetData";
-            gridViewTextBoxColumn79.Width = 250;
-            gridViewTextBoxColumn80.FieldName = "SC";
-            gridViewTextBoxColumn80.HeaderText = "Scan";
-            gridViewTextBoxColumn80.Name = "SC";
-            gridViewTextBoxColumn80.ReadOnly = true;
-            gridViewTextBoxColumn80.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            gridViewTextBoxColumn80.Width = 100;
-            gridViewTextBoxColumn81.FieldName = "MCA";
-            gridViewTextBoxColumn81.HeaderText = "MCA";
-            gridViewTextBoxColumn81.IsVisible = false;
-            gridViewTextBoxColumn81.Name = "MCA";
-            gridViewTextBoxColumn81.ReadOnly = true;
-            gridViewTextBoxColumn82.FieldName = "ValueX";
-            gridViewTextBoxColumn82.HeaderText = "Value";
-            gridViewTextBoxColumn82.Name = "ValueX";
-            gridViewTextBoxColumn82.Width = 200;
+            gridViewTextBoxColumn115.FieldName = "Seq";
+            gridViewTextBoxColumn115.HeaderText = "Seq";
+            gridViewTextBoxColumn115.Name = "Seq";
+            gridViewTextBoxColumn115.ReadOnly = true;
+            gridViewTextBoxColumn115.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn115.Width = 60;
+            gridViewTextBoxColumn116.FieldName = "DayN";
+            gridViewTextBoxColumn116.HeaderText = "DayN";
+            gridViewTextBoxColumn116.Name = "DayN";
+            gridViewTextBoxColumn116.ReadOnly = true;
+            gridViewTextBoxColumn116.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn117.FieldName = "Night";
+            gridViewTextBoxColumn117.HeaderText = "Night";
+            gridViewTextBoxColumn117.Name = "Night";
+            gridViewTextBoxColumn117.ReadOnly = true;
+            gridViewTextBoxColumn117.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn118.FieldName = "StepPart";
+            gridViewTextBoxColumn118.HeaderText = "Step";
+            gridViewTextBoxColumn118.IsVisible = false;
+            gridViewTextBoxColumn118.Name = "StepPart";
+            gridViewTextBoxColumn118.ReadOnly = true;
+            gridViewTextBoxColumn118.Width = 200;
+            gridViewTextBoxColumn119.FieldName = "Toppic";
+            gridViewTextBoxColumn119.HeaderText = "Toppic";
+            gridViewTextBoxColumn119.Name = "Toppic";
+            gridViewTextBoxColumn119.ReadOnly = true;
+            gridViewTextBoxColumn119.Width = 200;
+            gridViewTextBoxColumn120.FieldName = "SetData";
+            gridViewTextBoxColumn120.HeaderText = "SetData";
+            gridViewTextBoxColumn120.Name = "SetData";
+            gridViewTextBoxColumn120.Width = 250;
+            gridViewTextBoxColumn121.FieldName = "SC";
+            gridViewTextBoxColumn121.HeaderText = "Scan";
+            gridViewTextBoxColumn121.Name = "SC";
+            gridViewTextBoxColumn121.ReadOnly = true;
+            gridViewTextBoxColumn121.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            gridViewTextBoxColumn121.Width = 100;
+            gridViewTextBoxColumn122.FieldName = "MCA";
+            gridViewTextBoxColumn122.HeaderText = "MCA";
+            gridViewTextBoxColumn122.IsVisible = false;
+            gridViewTextBoxColumn122.Name = "MCA";
+            gridViewTextBoxColumn122.ReadOnly = true;
+            gridViewTextBoxColumn123.FieldName = "ValueX";
+            gridViewTextBoxColumn123.HeaderText = "Value";
+            gridViewTextBoxColumn123.Name = "ValueX";
+            gridViewTextBoxColumn123.Width = 200;
             this.radGridView4.MasterTemplate.Columns.AddRange(new Telerik.WinControls.UI.GridViewDataColumn[] {
-            gridViewTextBoxColumn74,
-            gridViewTextBoxColumn75,
-            gridViewTextBoxColumn76,
-            gridViewTextBoxColumn77,
-            gridViewTextBoxColumn78,
-            gridViewTextBoxColumn79,
-            gridViewTextBoxColumn80,
-            gridViewTextBoxColumn81,
-            gridViewTextBoxColumn82});
+            gridViewTextBoxColumn115,
+            gridViewTextBoxColumn116,
+            gridViewTextBoxColumn117,
+            gridViewTextBoxColumn118,
+            gridViewTextBoxColumn119,
+            gridViewTextBoxColumn120,
+            gridViewTextBoxColumn121,
+            gridViewTextBoxColumn122,
+            gridViewTextBoxColumn123});
             this.radGridView4.MasterTemplate.SelectionMode = Telerik.WinControls.UI.GridViewSelectionMode.CellSelect;
-            this.radGridView4.MasterTemplate.ViewDefinition = tableViewDefinition8;
+            this.radGridView4.MasterTemplate.ViewDefinition = tableViewDefinition12;
             this.radGridView4.Name = "radGridView4";
             this.radGridView4.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.radGridView4.ShowGroupPanel = false;
